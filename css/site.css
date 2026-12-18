@@ -780,7 +780,7 @@ a.date-chip:hover{background:var(--c);color:var(--night)}
 
 /* ===== Finitions (2026-12-18) : moins de tics « template » =====
    Interlettrage resserré, plus de sur-titres ni de barres sous les titres,
-   titres d'une seule couleur, cartes à filet neutre (la couleur arrive au survol),
+   titres d'une seule couleur,
    pas d'apparition au scroll, pas de numéros décoratifs. */
 .label{letter-spacing:.08em}
 .nav ul a{letter-spacing:.06em}
@@ -803,13 +803,8 @@ h2 .glow-b,h2 .glow-v,h2 .glow-y,h2 .glow-m{color:inherit}
 /* décor en double : l'hexagone des en-têtes faisait doublon avec les formes flottantes */
 .page-head::after{display:none}
 
-/* cartes : filet neutre, couleur du titre, filet coloré au survol */
-.format{--edge:var(--line)}
-.format:hover{--edge:var(--c)}
-.format h3{color:var(--c)}
-.svc{--edge:var(--line);transition:none}
-.svc:hover{--edge:var(--c)}
-.svc h3{color:var(--ink)}
+/* cartes : cadres de couleur gardés (Niko les aime) */
+.format{--edge:var(--c)}
 .svc .num,.svc .k{display:none}
 .svc .soon-tag{position:static;align-self:flex-start;display:inline-block;margin-bottom:14px}
 .steps li{grid-template-columns:28px 1fr}

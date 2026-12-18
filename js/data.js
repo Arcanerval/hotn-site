@@ -5,7 +5,7 @@ window.HOTN = {
   // Album photo (page Communauté). Pour ajouter une photo : la déposer dans assets/album/ et ajouter son nom à la liste.
   album: ["hotn-01.webp", "hotn-02.webp", "hotn-03.webp", "hotn-04.webp", "hotn-05.webp", "hotn-06.webp", "hotn-07.webp", "hotn-08.webp", "hotn-09.webp", "hotn-10.webp", "hotn-11.webp", "hotn-12.webp", "hotn-13.webp", "hotn-14.webp", "hotn-15.webp", "hotn-16.webp", "hotn-17.webp", "hotn-18.webp", "hotn-19.webp", "hotn-20.webp", "hotn-21.webp", "hotn-22.webp", "hotn-23.webp", "hotn-24.webp", "hotn-25.webp", "hotn-26.webp", "hotn-27.webp", "hotn-28.webp", "hotn-29.webp", "hotn-30.webp", "hotn-31.webp", "hotn-32.webp", "hotn-33.webp", "hotn-34.webp", "hotn-35.webp", "hotn-36.webp", "hotn-37.webp", "hotn-38.webp", "hotn-39.webp", "hotn-40.webp", "hotn-41.webp", "hotn-42.webp", "hotn-43.webp", "hotn-44.webp", "hotn-45.webp", "hotn-46.webp", "hotn-47.webp", "hotn-48.webp", "hotn-49.webp", "hotn-50.webp"],
   socials: [
-    { name: "Instagram", url: "https://www.heroesofthenight.fr/website/social/instagram" },
+    { name: "Instagram", url: "https://www.instagram.com/hotnfr_/" },
     { name: "TikTok", url: "https://www.tiktok.com/@hotnfr" },
     { name: "YouTube", url: "https://www.youtube.com/channel/UCMj7Y1byr-r1MSww4YnFgqQ" }
   ],
