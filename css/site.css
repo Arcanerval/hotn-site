@@ -777,3 +777,41 @@ a.date-chip:hover{background:var(--c);color:var(--night)}
 .soc a{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:42px;height:42px;border:1px solid var(--line);color:var(--ink);text-decoration:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:color .2s,border-color .2s}
 .soc a:hover{color:var(--yellow);border-color:var(--yellow)}
 .soc.lab a{width:auto;height:46px;padding:0 16px;font:700 12px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase}
+
+/* ===== Finitions (2026-12-18) : moins de tics « template » =====
+   Interlettrage resserré, plus de sur-titres ni de barres sous les titres,
+   titres d'une seule couleur, cartes à filet neutre (la couleur arrive au survol),
+   pas d'apparition au scroll, pas de numéros décoratifs. */
+.label{letter-spacing:.08em}
+.nav ul a{letter-spacing:.06em}
+.btn{letter-spacing:.06em}
+.chip,.tag,.tag-live,.textlink,.edition .go,.artist .role,.dj .role,.field label,footer.site h4,.examples b,.chips span,.count span,.date-chip,.tcard dt,.theme dt,.search .k,.soc.lab a,.brand{letter-spacing:.06em}
+
+/* une seule couleur par titre : l'accent vient du contenu, pas d'un mot surligné */
+h2 .glow-b,h2 .glow-v,h2 .glow-y,h2 .glow-m{color:inherit}
+.feature h2::after,.vm h3::after{display:none}
+.feature h2{margin-bottom:10px}
+/* le texte court du bloc passe sous le titre, en sous-titre, au lieu d'un sur-titre en capitales */
+.feature .txt{display:flex;flex-direction:column}
+.feature .txt h2{order:-1}
+.feature .txt .label{order:0;font:600 17px/1.4 var(--body);letter-spacing:0;text-transform:none;margin:0 0 22px;max-width:44ch}
+@media (max-width:1000px){.feature .txt .label{margin-inline:auto;text-align:center}}
+
+/* apparition au scroll retirée : le contenu est là tout de suite */
+.reveal{opacity:1;transform:none;transition:none}
+
+/* décor en double : l'hexagone des en-têtes faisait doublon avec les formes flottantes */
+.page-head::after{display:none}
+
+/* cartes : filet neutre, couleur du titre, filet coloré au survol */
+.format{--edge:var(--line)}
+.format:hover{--edge:var(--c)}
+.format h3{color:var(--c)}
+.svc{--edge:var(--line);transition:none}
+.svc:hover{--edge:var(--c)}
+.svc h3{color:var(--ink)}
+.svc .num,.svc .k{display:none}
+.svc .soon-tag{position:static;align-self:flex-start;display:inline-block;margin-bottom:14px}
+.steps li{grid-template-columns:28px 1fr}
+.steps li::before{content:counter(s) ".";font:700 15px/1.5 var(--body);color:var(--mute)}
+.tcard .k{letter-spacing:.02em;text-transform:none;font:600 12px/1 var(--body)}

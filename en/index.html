@@ -35,7 +35,7 @@
         <div class="where" id="where"></div>
       </div>
       <div class="count" id="count" aria-live="off"></div>
-      <a class="btn cut" id="tix" href="agenda.html">Tickets →</a>
+      <a class="btn cut" id="tix" href="agenda.html">Tickets</a>
     </aside>
   </div>
 </header>
@@ -75,8 +75,7 @@
   <div class="wrap">
     <div class="join cut reveal">
       <div>
-        <p class="label">Community</p>
-        <h2 style="margin-top:14px">Loyalty, gifts, goodies, <span class="glow-y">contests</span>, discounts...</h2>
+        <h2>Loyalty, gifts, goodies, <span class="glow-y">contests</span>, discounts...</h2>
       </div>
       <form data-newsletter novalidate>
         <label class="label" for="email" style="width:100%">Newsletter · your email</label>
@@ -118,13 +117,13 @@
   } else {
     $('#date').textContent = 'Soon';
     $('#where').textContent = 'Dates available in our Agenda';
-    $('#tix').textContent = 'Agenda →';
+    $('#tix').textContent = 'Agenda';
   }
   if (shown) {
     $('#lineupBlock').innerHTML = `
       <div class="affiche cut reveal"><img src="${shown.poster}" alt="Poster: ${esc(shown.title)}, ${esc(shown.dateLabel)}"></div>
       <div class="reveal">
-        <p class="label">${e ? 'Line-up A → Z' : `Last party · ${esc(shown.dateLabel)}`}</p>
+        <p class="label">${e ? 'Line-up' : `Last party · ${esc(shown.dateLabel)}`}</p>
         <h2 style="margin:14px 0 30px">${esc(shown.title.split(' × ')[0])} × <span class="glow-b">${esc(shown.venue)}</span></h2>
         <ul class="names">${shown.lineup.map((a, i) => `<li style="--c:${cols[i % 4]}"><span class="n">${esc(a.name)}</span>${a.live ? '<span class="tag-live">Live</span>' : ''}</li>`).join('')}</ul>
         <div class="meta"><img src="../assets/kodz.webp" alt="${esc(shown.venue)}"><span class="label">${esc(shown.venue)} · ${esc(shown.city)} · ${esc(shown.hours)}</span></div>
@@ -143,7 +142,7 @@
 
   // NOS TYPES D'EVENEMENTS (textes originaux)
   $('#formatsGrid').innerHTML = D.formats.map((f, i) =>
-    `<article class="format cut" style="--edge:${cols[i]}"><h3>${f.name}</h3><ul>${f.items.map(x => `<li>${x}</li>`).join('')}</ul>
+    `<article class="format cut" style="--c:${cols[i]}"><h3>${f.name}</h3><ul>${f.items.map(x => `<li>${x}</li>`).join('')}</ul>
      <p class="note">${f.note}</p><a class="btn ghost cut" href="${f.href}">${f.cta}</a></article>`).join('');
 })();
 </script>

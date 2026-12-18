@@ -52,7 +52,7 @@
   const ed = D.editions.find(x => x.slug === slug);
   if (!ed) {
     $('#title').textContent = 'Édition introuvable';
-    $('#tagline').innerHTML = 'Ce lien ne correspond à aucune de nos éditions. <a class="textlink" href="soirees.html#editions">Voir toutes les éditions →</a>';
+    $('#tagline').innerHTML = 'Ce lien ne correspond à aucune de nos éditions. <a class="textlink" href="soirees.html#editions">Voir toutes les éditions</a>';
     $('#sheets').closest('section').remove();
   } else {
     document.title = `${ed.name} · Heroes of the Night`;
@@ -75,7 +75,7 @@
       </article>`).join('');
   }
   $('#others').innerHTML = D.editions.filter(x => x !== ed).map(e =>
-    `<a class="edition cut has-logo" style="--c:${C[e.color]}" href="edition.html?e=${e.slug}"><img class="logo" src="${e.logo}" alt="${esc(e.name)}" loading="lazy"><h3 class="sr-only">${esc(e.name)}</h3><p>${esc(e.tagline)}</p><span class="go">Découvrir →</span></a>`).join('');
+    `<a class="edition cut has-logo" style="--c:${C[e.color]}" href="edition.html?e=${e.slug}"><img class="logo" src="${e.logo}" alt="${esc(e.name)}" loading="lazy"><h3 class="sr-only">${esc(e.name)}</h3><p>${esc(e.tagline)}</p><span class="go">Découvrir</span></a>`).join('');
 })();
 </script>
 </body>

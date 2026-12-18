@@ -58,7 +58,7 @@
 
 <section class="tight band">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px"><h2>The roster</h2><a class="textlink" href="agence.html">Heroes Agency →</a></div>
+    <div class="sec-head reveal" style="margin-bottom:34px"><h2>The roster</h2><a class="textlink" href="agence.html">Heroes Agency</a></div>
     <div class="djs" id="others"></div>
   </div>
 </section>
@@ -80,7 +80,7 @@
   let parent = null, group = [];
   if (!r) {
     $('#crumb').textContent = 'Not found';
-    $('#hero').innerHTML = `<div><h1>Artist not found</h1><p class="lead">This link doesn't match any artist. <a class="textlink" href="agence.html">See the whole roster →</a></p></div>`;
+    $('#hero').innerHTML = `<div><h1>Artist not found</h1><p class="lead">This link doesn't match any artist. <a class="textlink" href="agence.html">See the whole roster</a></p></div>`;
     $('#booking').remove();
   } else {
     parent = r.group ? all.find(x => x.slug === r.group) : null;

@@ -7,7 +7,7 @@ window.HOTN = {
   socials: [
     { name: "Instagram", url: "https://www.heroesofthenight.fr/website/social/instagram" },
     { name: "TikTok", url: "https://www.tiktok.com/@hotnfr" },
-    { name: "YouTube", url: "https://www.heroesofthenight.fr/website/social/youtube" }
+    { name: "YouTube", url: "https://www.youtube.com/channel/UCMj7Y1byr-r1MSww4YnFgqQ" }
   ],
 
   // Prochaines dates. La première à venir alimente le compte à rebours de l'accueil.
@@ -15,7 +15,7 @@ window.HOTN = {
     {
       title: "HOTN × Kodz Club", kind: "Special Edition",
       start: "2026-12-04T23:00:00+01:00", end: "2026-12-05T06:00:00+01:00",
-      dateLabel: "Ven. 04.12.2026", hours: "23h → 6h", venue: "Kodz Club", city: "Lille",
+      dateLabel: "Ven. 04.12.2026", hours: "23h – 6h", venue: "Kodz Club", city: "Lille",
       lineup: [
         { name: "CØDEX" }, { name: "D-FREK" }, { name: "EL DESPERADO" },
         { name: "FARFACID", live: true }, { name: "NOZYTRIP" },
@@ -27,30 +27,24 @@ window.HOTN = {
   ],
 
   // Textes ORIGINAUX de l'accueil heroesofthenight.fr, mot pour mot (ne pas réécrire).
-  // short = bandeau d'icônes, html = grands blocs avec photo. Photos servies par le site actuel.
+  // short = bandeau d'icônes, html = grands blocs avec photo. Photos dans assets/accueil/.
   pillars: [
     { key: "themes", title: "Évènements à thème", short: "Décoration, objets gonflables, animations, déguisements, performers…", color: "violet", href: "soirees.html",
-      photo: "https://www.heroesofthenight.fr/web/image/4207-82d6c650/Sans%20titre%20%281%29.png", alt: "Foule en soirée sous les lumières",
+      photo: "assets/accueil/themes.webp", alt: "Foule en soirée sous les lumières",
       html: "<p>Des soirées à thème immersives, festives et décomplexées, où chacun peut se réinventer.</p><p>Inspirées des soirées étudiantes américaines et des nuits d’Ibiza, nos événements sont pensés pour libérer les corps et les imaginaires.</p><p><strong>Chez HOTN, se déguiser, se maquiller ou briller n’est jamais une obligation. C’est une liberté.</strong></p><p>Chaque thème est une invitation à oser être qui vous voulez, ou qui vous n’avez jamais osé être.</p><p>Un lieu, une nuit, une vibration commune.</p>" },
     { key: "values", title: "Valeurs", short: "P.L.U.R, ouverture d'esprit, tolérance, bienveillance...", color: "yellow", href: "communaute.html#valeurs",
-      photo: "https://www.heroesofthenight.fr/web/image/4209-ed00ad3f/Sans%20titre.png", alt: "Signe peace & love lumineux au-dessus de la foule",
+      photo: "assets/accueil/values.webp", alt: "Signe peace & love lumineux au-dessus de la foule",
       html: "<p>Chez HOTN, on célèbre la liberté. La liberté d’être soi, de se transformer, de se dépasser, ou de simplement exister sans masque ni attente.</p><p>Ici, il n’y a pas de regard pesant, pas de norme imposée, pas de pression à performer. Juste un espace où l’on peut briller, danser, lâcher prise, rêver plus fort.</p><p>On croit en une fête inclusive, joyeuse, radicalement bienveillante. Une fête où toutes les identités ont leur place.</p><p>Où la créativité est un langage.</p><p>Et où le respect est la base de tout.</p><p><strong>HOTN n’impose pas un style : il accueille tous les possibles.</strong></p>" },
     { key: "music", title: "Musique électronique", short: "EDM, Bass Music, Hard Music, Techno, Trance, House, Electro...", color: "blue", href: "soirees.html",
-      photo: "https://www.heroesofthenight.fr/web/image/4210-524323c3/Sans%20titre%20%282%29.png", alt: "Platines de DJ éclairées",
+      photo: "assets/accueil/music.webp", alt: "Platines de DJ éclairées",
       html: "<p>La musique est l'énergie vitale de chaque soirée HOTN.</p><p>Pas de playlist prévisible ni de hits recyclés : nos DJs construisent des voyages sonores pensés pour l’instant. Des basses profondes, des rythmes hybrides, de l’électro tribale, du groove spatial, de la trance organique… Chaque set est une narration vivante.</p><p>On danse dans la lumière, on vibre dans l’ombre. Le son vous prend, vous porte, vous traverse.</p><p>Chez nous, la musique n'est pas une ambiance : <strong>c'est la colonne vertébrale de la nuit.</strong></p>" },
     { key: "community", title: "Communauté", short: "Fidélité, cadeaux, goodies, concours, réductions...", color: "magenta", href: "communaute.html",
-      photo: "https://www.heroesofthenight.fr/web/image/4208-89715bb0/Sans%20titre%20%28Affiche%20%28portrait%29%29%20%282%29.png", alt: "Mains réunies au centre d'un cercle",
+      photo: "assets/accueil/community.webp", alt: "Mains réunies au centre d'un cercle",
       html: "<p>Notre communauté est un mélange vivant de personnalités libres et passionnées, venues pour créer des souvenirs. On encourage les rencontres, les complicités, les moments qui marquent. <strong>Si des groupes d’amis, des couples ou des souvenirs joyeux se forment grâce à nous, alors le pari est réussi.</strong></p><p>On aime récompenser l’énergie que vous mettez dans vos tenues : concours de déguisements, goodies, surprises, carte de fidélité... On fait tout pour que vous reveniez avec le feu au cœur.</p><p>Et on vous réserve encore des artistes, des ambiances et des idées tant qu’il nous en reste. (Spoiler : il nous en reste beaucoup.)</p>" }
   ],
   // Ordre des grands blocs sur l'accueil d'origine
   pillarOrder: ["themes", "music", "values", "community"],
 
-  partners: [
-    { name: "Ambertek Makeup", logo: "https://www.heroesofthenight.fr/web/image/5505-a84c569a/Design%20sans%20titre.webp" },
-    { name: "WeCheers", logo: "https://www.heroesofthenight.fr/web/image/5173-ad6e72db/cropped-WeCheers-posts_-3-1.webp" },
-    { name: "Histoire d'Herbes", logo: "https://www.heroesofthenight.fr/web/image/5175-f3fb81e4/cropped-logo-1.webp" },
-    { name: "Party", logo: "https://www.heroesofthenight.fr/web/image/5187-210ed061/image0.webp" }
-  ],
   about: "Nous sommes une agence évènementielle dont l'objet principal est l'organisation de soirées à thème avec de la musique électronique.",
 
   themes: [
