@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact & about · Heroes of the Night</title>
+<meta name="description" content="Contact Heroes of the Night: events, private parties, partnerships, DJs. The story of the agency and its team.">
+<link rel="icon" href="../assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="alternate" hreflang="fr" href="../contact.html">
+</head>
+<body data-page="contact">
+<main id="main">
+<header class="page-head" style="--c:var(--violet)">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Home</a> / Contact</p>
+    <h1>Contact us</h1>
+    <p class="lead">Contact us for anything related to our events or services, for a partnership, if you are a DJ or if you would like us to organise a private or public event for you or with you. We will do our best to respond to you as soon as possible.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap split">
+    <div class="reveal">
+      <dl style="display:grid;gap:30px">
+        <div><dt class="label">E-mail</dt><dd style="margin-top:8px"><a class="glow-y" style="font:700 clamp(18px,2vw,24px)/1.2 var(--display);text-decoration:none" id="mail" href="#"></a></dd></div>
+        <div><dt class="label">Head office</dt><dd style="margin-top:8px;color:#CFCBE3">LEGALPLACE / HEROES OF THE NIGHT<br>60 rue François Ier (no mail)<br>75008 Paris</dd></div>
+        <div><dt class="label">Mailbox</dt><dd style="margin-top:8px;color:#CFCBE3">NICHOLAS PRADES / HEROES OF THE NIGHT<br>167 rue de Montréal (mail only)<br>34000 Montpellier</dd></div>
+        <div><dt class="label">Socials</dt><dd class="soc lab" id="socials" style="margin-top:12px"></dd></div>
+      </dl>
+    </div>
+    <form class="form panel cut reveal" data-mailto="Contact" novalidate>
+      <div class="field"><label for="m-name">Name <i>*</i></label><input id="m-name" required autocomplete="name"></div>
+      <div class="field"><label for="m-email">Email <i>*</i></label><input id="m-email" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="m-phone">Phone number</label><input id="m-phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="m-company">Company</label><input id="m-company" autocomplete="organization"></div>
+      <div class="field full"><label for="m-subject">Subject <i>*</i></label><select id="m-subject" name="subject" required>
+        <option value="">Choose</option><option>Our events</option><option>Private event</option><option>DJ booking</option><option>Partnership</option><option value="DJ">I'm a DJ</option><option>Other</option></select></div>
+      <div class="field full"><label for="m-msg">Text <i>*</i></label><textarea id="m-msg" required></textarea></div>
+      <div class="field full"><label for="m-file">Attachment link</label><input id="m-file" type="url" placeholder="Google Drive, WeTransfer, Dropbox link…" inputmode="url"></div>
+      <div class="full"><button class="btn cut" type="submit">Prepare the email</button></div>
+      <p class="msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band" id="apropos">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>About</h2></div>
+    <article class="feature reveal" style="--c:var(--blue)">
+      <div class="ph"><img src="../assets/apropos/naissance.webp" alt="One of the first Heroes of the Night parties" loading="lazy"></div>
+      <div class="txt"><h2>The birth of the idea</h2>
+        <p>The concept began to take shape during the founder's first nights out at clubs in 2012-2013, becoming the subject of his early studies. It came to life in 2017 with the organisation of small informal outdoor parties gathering between 20 and 60 people at each edition. A friendly atmosphere, lively music, and beer pong games were on the agenda. After a few editions (Heroes of the Night, Heroes of the Lake, Heroes of the Beach), the Covid crisis put a halt to the initial project, but also sparked the desire to create something more official, leading to the establishment of the association in November 2021.</p>
+        <p>The plan to transform the association into a business faced significant delays due to the co-founder's return to studies. In the summer of 2024, the business is born and the project is officially launched at the start of the following school year.</p>
+      </div>
+    </article>
+    <article class="feature flip reveal" style="--c:var(--yellow)">
+      <div class="ph"><img src="../assets/apropos/influences.webp" alt="Main stage of a big EDM festival" loading="lazy"></div>
+      <div class="txt"><h2>The influences</h2>
+        <p>By attending festivals, whether in person (Electrobeach, Insane, Inox Park, Family Piknik, I Love Techno, We Are, Positiv, Delta, Summer...) or streaming (Tomorrowland, EDC, Ultra, Mysteryland, Defqon 1, Creamfields...) and frequenting the nightclubs of southern France, the idea takes shape around people in fancy dress and electronic music.</p>
+        <p>Next comes the impact of American films featuring wild parties, student fraternities, and nights of madness, thus contributing to the desired atmosphere at the events.</p>
+        <p>The rest is created from memories and various references, leading up to the discovery of Elrow, a major Spanish themed party organiser, which clearly indicated the way forward.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:34px"><h2>Our team</h2></div>
+    <div class="team reveal" id="team"></div>
+  </div>
+</section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/data.en.js"></script>
+<script src="../js/site.js"></script>
+<script>
+(() => {
+  const D = HOTN, $ = s => document.querySelector(s), esc = D.esc;
+  $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
+  $('#socials').innerHTML = D.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${D.icon(s.name)}<span>${s.name}</span></a>`).join('');
+  $('#team').innerHTML = D.team.map(m => `<div class="member cut">${m.photo ? `<img src="${m.photo}" alt="${esc(m.name)}" loading="lazy">` : ''}<b>${esc(m.name)}</b><span>${[].concat(m.role).map(esc).join('<br>')}</span></div>`).join('');
+  const s = new URLSearchParams(location.search).get('sujet');
+  if (s) $('#m-subject').value = s;
+})();
+</script>
+</body>
+</html>

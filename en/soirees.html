@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our parties · Heroes of the Night</title>
+<meta name="description" content="The 12 Heroes of the Night themes, our special editions (Pool Party, NAWAK!, The Walking Dièze, Copacabana) and our musical universe.">
+<link rel="icon" href="../assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="alternate" hreflang="fr" href="../soirees.html">
+</head>
+<body data-page="soirees">
+<main id="main">
+<header class="page-head" style="--c:var(--violet)">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Home</a> / Parties</p>
+    <h1>Heroes of the Night</h1>
+    <p class="lead">Our atmosphere, our rules, our madness!</p>
+  </div>
+</header>
+
+<section id="themes">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>List of themes</h2>
+      <div><button class="btn cut" id="draw">Draw a random theme</button><p class="draw-out" id="drawOut" aria-live="polite"></p></div>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="Filter by music style"></div>
+    <div class="themes" id="themesGrid"></div>
+    <p class="lead" id="noMatch" hidden style="margin-top:20px">No theme with this style yet.</p>
+  </div>
+</section>
+
+<section class="band" id="editions">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Special Editions</h2></div>
+    <div class="editions reveal" id="editionsGrid"></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout cut reveal">
+      <div style="flex:1 1 360px"><h3>Privates</h3><p style="margin-top:8px;color:#CFCBE3">Weddings / Hen Parties · Birthdays / Private Parties · Student integration weekends · Seminars</p></div>
+      <a class="btn cut" href="privatiser.html#devis">Get a quote</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/data.en.js"></script>
+<script src="../js/site.js"></script>
+<script>
+(() => {
+  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
+
+  // Thèmes : affiche + fiche complète (textes du site d'origine)
+  const dateChips = (dates, links = {}) => dates.map(d => links[d]
+    ? `<a class="date-chip" href="${links[d]}" target="_blank" rel="noopener">${D.fmtDate(d).replace(/\./g, '/')}</a>`
+    : `<span class="date-chip">${D.fmtDate(d).replace(/\./g, '/')}</span>`).join('');
+  $('#themesGrid').innerHTML = D.themes.map(t =>
+    `<article class="tcard cut" id="${t.slug}" style="--c:${C[t.color]}" data-music="${esc(t.music.join(' ').toLowerCase())}">
+      <div class="ph"><img src="${t.img}" alt="Heroes of the ${esc(t.name)} poster" loading="lazy" width="720" height="900"></div>
+      <div class="body">
+        <span class="k">Heroes of the</span><h3>${esc(t.name)}</h3>
+        <dl><dt>Atmosphere</dt><dd>${esc(t.ambiance)}</dd><dt>Music</dt><dd>${t.music.map(esc).join('<br>')}</dd>
+          <dt>Dress code</dt><dd>${esc(t.dresscode)}</dd><dt>Events</dt><dd class="dates">${dateChips(t.dates, t.links)}</dd></dl>
+      </div>
+    </article>`).join('');
+  const tiles = [...document.querySelectorAll('.tcard')];
+
+  // Ouvre le thème visé par l'ancre (liens depuis l'agenda)
+  const hash = location.hash.slice(1), target = hash && document.getElementById(hash);
+  if (target && target.classList.contains('tcard')) { target.classList.add('on'); setTimeout(() => target.scrollIntoView({ block: 'center' }), 50); }
+
+  // Filtres par famille musicale
+  const FAM = [['All', ''], ['House', 'house'], ['Techno', 'techno'], ['Hard', 'hard'], ['Trance', 'trance'], ['Bass / DnB', 'bass|drum|dubstep|neurofunk']];
+  $('#filters').innerHTML = FAM.map(([l, k], i) => `<button class="chip" aria-pressed="${i === 0}" data-k="${k}">${l}</button>`).join('');
+  $('#filters').addEventListener('click', ev => {
+    const b = ev.target.closest('.chip'); if (!b) return;
+    [...$('#filters').children].forEach(x => x.setAttribute('aria-pressed', x === b));
+    const re = b.dataset.k ? new RegExp(b.dataset.k) : null; let shown = 0;
+    tiles.forEach(t => { const ok = !re || re.test(t.dataset.music); t.hidden = !ok; shown += ok; });
+    $('#noMatch').hidden = shown > 0;
+  });
+
+  $('#draw').addEventListener('click', () => {
+    const pool = tiles.filter(t => !t.hidden); let n = 0, i = 0; const total = 14 + Math.floor(Math.random() * 10);
+    const spin = setInterval(() => {
+      tiles.forEach(x => x.classList.remove('on'));
+      i = Math.floor(Math.random() * pool.length); pool[i].classList.add('on');
+      if (++n >= total) { clearInterval(spin); const t = D.themes.find(x => x.slug === pool[i].id);
+        $('#drawOut').textContent = `Heroes of the ${t.name}: ${t.dresscode.split(',')[0].toLowerCase()}, that's you.`;
+        pool[i].scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    }, 90);
+  });
+
+  // Éditions spéciales : logo de chaque concept
+  $('#editionsGrid').innerHTML = D.editions.map(e => {
+    const dates = e.parts.flatMap(p => p.dates);
+    return `<a class="edition cut has-logo" style="--c:${C[e.color]}" href="edition.html?e=${e.slug}">
+      <span class="label">${e.year || (e.parts.length > 1 ? e.parts.length + ' editions' : dates[0].slice(0, 4))}</span>
+      <img class="logo" src="${e.logo}" alt="${esc(e.name)}" loading="lazy">
+      <h3 class="sr-only">${esc(e.name)}</h3><p>${esc(e.tagline)}</p>
+      <span class="go">Discover →</span></a>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

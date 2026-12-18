@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privates · Heroes of the Night</title>
+<meta name="description" content="Mariages / EVJF-G, anniversaires, soirées privées, week-end intégration étudiants, séminaires : demandez un devis à Heroes of the Night.">
+<link rel="icon" href="assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="en" href="en/privatiser.html">
+</head>
+<body data-page="privatiser">
+<main id="main">
+<header class="page-head" style="--c:var(--magenta)">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Accueil</a> / Privatiser</p>
+    <h1>Privates</h1>
+    <p class="lead">Évènements à thème : décoration, objets gonflables, animations, déguisements, performers…</p>
+    <p style="margin-top:30px"><a class="btn cut" href="#devis">Pour réaliser un devis</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="priv-intro reveal">
+      <h2>Votre évènement, à votre façon</h2>
+      <p>Mariage, EVJF, anniversaire, week-end d'intégration ou séminaire : chaque évènement privé est différent, alors on part du vôtre. Vos invités, votre lieu, votre ambiance.</p>
+      <p>On vous propose un thème de notre liste ou on en imagine un rien que pour vous, avec la musique qui colle à votre public. DJ, décoration, animations, performers : on prend ce dont vous avez besoin, rien de plus.</p>
+      <p>Donnez-nous la date, le lieu et le nombre de personnes : on revient vers vous avec un devis.</p>
+    </div>
+    <ul class="privlist reveal" id="privates"></ul>
+  </div>
+</section>
+
+<section class="band tight">
+  <div class="wrap">
+    <div class="callout cut reveal" style="--edge:var(--violet)">
+      <div style="flex:1 1 360px"><h3>Un thème de notre liste, ou un thème rien qu'à vous</h3><p style="margin-top:8px;color:#CFCBE3">Piochées dans tous nos thèmes · Thèmes uniques ou répétables · Styles de musiques variés</p></div>
+      <a class="btn ghost cut" href="soirees.html">Liste des thèmes</a>
+    </div>
+  </div>
+</section>
+
+<section id="devis">
+  <div class="wrap split">
+    <div class="reveal">
+      <h2 style="margin-bottom:22px">Devis</h2>
+      <p class="lead">Le formulaire prépare un e-mail complet vers <a id="mail" href="#"></a>. Vous n'avez plus qu'à l'envoyer.</p>
+    </div>
+    <form class="form panel cut reveal" data-mailto="Devis soirée privée" novalidate>
+      <div class="field"><label for="d-type">Type d'évènement <i>*</i></label><select id="d-type" name="subject" required></select></div>
+      <div class="field"><label for="d-date">Date souhaitée</label><input id="d-date" type="date"></div>
+      <div class="field"><label for="d-city">Ville <i>*</i></label><input id="d-city" required></div>
+      <div class="field"><label for="d-people">Nombre de personnes</label><input id="d-people" type="number" min="1" inputmode="numeric"></div>
+      <div class="field full"><label for="d-theme">Thème</label><select id="d-theme"></select></div>
+      <div class="field"><label for="d-name">Nom <i>*</i></label><input id="d-name" required autocomplete="name"></div>
+      <div class="field"><label for="d-email">Email <i>*</i></label><input id="d-email" type="email" required autocomplete="email"></div>
+      <div class="field full"><label for="d-phone">Numéro de téléphone</label><input id="d-phone" type="tel" autocomplete="tel"></div>
+      <div class="field full"><label for="d-msg">Texte</label><textarea id="d-msg"></textarea></div>
+      <div class="full"><button class="btn cut" type="submit">Préparer l'e-mail</button></div>
+      <p class="msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(() => {
+  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
+  const types = D.formats.find(f => f.name === 'PRIVATES').items, cols = [C.magenta, C.violet, C.blue, C.yellow];
+  $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
+  $('#privates').innerHTML = types.map((t, i) =>
+    `<li style="--c:${cols[i]}"><span class="n">${esc(t)}</span><a class="btn ghost cut sm" href="#devis" data-type="${esc(t)}">Demander un devis</a></li>`).join('');
+  $('#d-type').innerHTML = '<option value="">Choisir</option>' + types.map(t => `<option>${esc(t)}</option>`).join('') + '<option>Autre</option>';
+  $('#d-theme').innerHTML = '<option value="">À définir</option><optgroup label="Thèmes">' +
+    D.themes.map(t => `<option>Heroes of the ${esc(t.name)}</option>`).join('') + '</optgroup><optgroup label="Special Editions">' +
+    D.editions.map(e => `<option>${esc(e.name)}</option>`).join('') + '</optgroup><option>Thème unique</option>';
+  document.querySelectorAll('[data-type]').forEach(a => a.addEventListener('click', () => { $('#d-type').value = a.dataset.type; }));
+  const concept = new URLSearchParams(location.search).get('concept');
+  if (concept) { $('#d-theme').value = concept; setTimeout(() => $('#devis').scrollIntoView(), 50); }
+})();
+</script>
+</body>
+</html>

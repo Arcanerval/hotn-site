@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communauté · Heroes of the Night</title>
+<meta name="description" content="P.L.U.R, vêtements, safe place : les valeurs Heroes of the Night. Rejoignez-nous comme artiste, créatif ou bénévole.">
+<link rel="icon" href="assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="en" href="en/communaute.html">
+</head>
+<body data-page="communaute">
+<main id="main">
+<header class="page-head" style="--c:var(--magenta)">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Accueil</a> / Communauté</p>
+    <h1>Communauté</h1>
+    <div class="prose" id="intro"></div>
+    <p style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn cut" href="#vous">Vous</a><a class="btn ghost cut" href="#valeurs">Valeurs</a><a class="btn ghost cut" href="#artistes">Artistes</a><a class="btn ghost cut" href="#benevoles">Bénévoles</a></p>
+  </div>
+</header>
+
+<section id="vous" class="tight">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><h2>Vous</h2><p class="lead" style="margin-top:14px">Notre fierté, nos HEROES, c'est vous !</p></div></div>
+    <div class="album" id="album"></div>
+    <p class="album-more reveal"><button class="btn ghost cut" id="albumMore" type="button">Voir toutes les photos</button></p>
+  </div>
+</section>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <button class="lb-close" type="button" aria-label="Fermer">×</button>
+  <button class="lb-prev" type="button" aria-label="Photo précédente">‹</button>
+  <img alt="">
+  <button class="lb-next" type="button" aria-label="Photo suivante">›</button>
+</div>
+
+<section id="valeurs" class="band">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><h2>Valeurs</h2><p class="lead" style="margin-top:14px">Notre vision idéale du monde !</p></div></div>
+    <article class="feature reveal" style="--c:var(--violet)">
+      <div class="ph"><img src="assets/valeurs/plur.webp" alt="Signe peace & love au-dessus de la foule" loading="lazy"></div>
+      <div class="txt"><h2>P.L.U.R</h2>
+        <p>Si vous êtes un habitué des festivals EDM, vous avez probablement croisé le terme "PLUR" qui symbolise la Paix, l'Amour, l'Unité et le Respect, ou d'autres valeurs du même acabit. Nous sommes fiers de partager ces idéaux lors de nos événements, en prônant la bienveillance, la tolérance, le respect, l'amour...</p>
+        <p>Notre mission est de faciliter les rencontres dans un environnement sain. Chacun a sa propre motivation pour être présent, mais tous se réunissent pour célébrer ensemble.</p>
+        <p>Nous sommes ravis d'accueillir chacun d'entre vous, sans aucune distinction. Peu importe votre religion, votre sexe, votre genre ou la couleur de votre peau, vous trouverez chez nous un espace chaleureux et inclusif (LGBTQIA+ Friendly).</p>
+      </div>
+    </article>
+    <article class="feature flip reveal" style="--c:var(--magenta)">
+      <div class="ph"><img src="assets/valeurs/vetements.webp" alt="Public déguisé en soirée" loading="lazy"></div>
+      <div class="txt"><h2>Vêtements</h2>
+        <p>Nous voulons déconstruire l'idée préconçue qu'il faut être bien habillé pour sortir en boîte ou en soirée. Lors de nos événements, vous pouvez réserver tout un carré VIP en pyjama ou même en maillot de bain si vous le désirez.</p>
+        <p>Lors de chaque événement, nous serons ravis de récompenser les personnes qui joueront le jeu en respectant le thème vestimentaire et nous mettrons en place un concours pour élire le déguisement le plus original.</p>
+        <p>La communauté "rave" américaine a adopté un style vestimentaire extravagant et léger lors des festivals, et nous aimerions partager cette tendance ici en espérant que nos valeurs de respect et de bienveillance l'encouragent. Chacun devrait se sentir libre de s'habiller comme bon lui semble sans craindre les jugements ou les comportements inappropriés, et se sentir en sécurité et accepté.</p>
+        <p>Si vous connaissez le principe des bracelets "kandi" et souhaitez faire des échanges chez nous, nous en serions ravis !</p>
+      </div>
+    </article>
+    <div class="callout cut reveal" id="safe" style="--edge:var(--yellow);margin-top:64px;align-items:flex-start">
+      <img class="safe-ph" src="assets/valeurs/safe-place.webp" alt="Protection de verre" loading="lazy">
+      <div style="flex:1 1 420px" class="prose">
+        <h3 style="margin-bottom:16px">Safe Place</h3>
+        <p>Nous mettons en place un système de "safe place" dans nos évènements.</p>
+        <p>Si jamais vous vous sentez en danger ou que vous assistez à un évènement qui nécessite une intervention, n'hésitez pas à vous tourner vers l'un des membres de l'équipe en utilisant le Safe Word "Éclair" ou en demandant simplement à être dirigé ou accompagné vers les organisateurs pour toute aide dont vous pourriez avoir besoin.</p>
+        <p>Nous souhaitons aussi proposer des protections de verres, préservatifs, protections hygiéniques ou déodorants en libre service dans nos futurs évènements.</p>
+        <p>Nous sommes fermement engagés contre toute forme de violence sexiste, homophobe ou raciste, qu'elle soit verbale ou physique, et nous agirons rapidement pour exclure les personnes perturbant l'atmosphère positive de l'événement.</p>
+      </div>
+      <div><p class="label">Safe Word</p><div class="word">Éclair</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="artistes">
+  <div class="wrap">
+    <div class="sec-head stack reveal"><h2>Artistes</h2>
+      <p class="lead">Vous êtes un artiste, vous vous reconnaissez dans nos valeurs et notre façon de fonctionner ? Rejoignez-nous pour devenir un véritable HERO et participez à cette unique expérience. Partagez votre passion et montrez vos talents au plus grand nombre.</p></div>
+    <div class="formats two reveal">
+      <article class="format cut" style="--edge:var(--violet)"><h3>Performers</h3><p>Que vous soyez acrobate, danseur, clown, acteur, maquilleur, jongleur ou que vous pratiquez une forme d'art et que vous voulez faire parti de notre aventure. Si vous êtes une troupe ou une agence et que vous pensez que vos talents seront à leur place dans nos évènements, contactez nous.</p><a class="btn ghost cut sm" href="https://forms.gle/uvZhgMVQa5pkM1hS6" target="_blank" rel="noopener">Remplir le formulaire</a></article>
+      <article class="format cut" style="--edge:var(--blue)"><h3>Autres créatifs</h3><p>Vous êtes photographe, vidéaste, vous souhaitez nous aider pour les décors ou les costumes, la lumière ou en nous apportant une idée fraiche et originale, nous sommes à votre écoute.</p><a class="btn ghost cut sm" href="https://forms.gle/pbfnH6fhW8ZQKbmB9" target="_blank" rel="noopener">Remplir le formulaire</a></article>
+    </div>
+    <p class="lead reveal" style="margin-top:22px">Pour toutes demandes liées à la musique, veuillez nous contacter directement par mail ou avec le <a href="contact.html?sujet=DJ">formulaire de contact</a> !</p>
+  </div>
+</section>
+
+<section id="benevoles" class="band">
+  <div class="wrap">
+    <div class="sec-head stack reveal"><h2>Bénévoles</h2>
+      <p class="lead">Vous voulez faire parti de notre monde, apporter ce grain de folie, vous avez le sens de la fête et vous vous sentez à l'aise dans ce milieu.</p></div>
+    <article class="format cut reveal" style="--edge:var(--yellow);max-width:640px"><h3>Volontaires</h3><p>Envoyez nous le maximum d'informations sur vous, quel rôle vous aimeriez jouer, votre temps disponible et pourquoi vous seriez un bon élément parmi nous.</p><a class="btn ghost cut sm" href="https://forms.gle/EfHYBXcEbcBgbtEo6" target="_blank" rel="noopener">Remplir le formulaire</a></article>
+  </div>
+</section>
+
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(() => {
+  const D = HOTN, $ = s => document.querySelector(s);
+  $('#intro').innerHTML = D.pillars.find(p => p.key === 'community').html;
+  // Album photo + visionneuse
+  const FIRST = 12, album = $('#album'), more = $('#albumMore'), lb = $('#lightbox'), lbImg = lb.querySelector('img');
+  album.innerHTML = D.album.map((f, i) => `<button type="button" class="shot${i >= FIRST ? ' extra' : ''}" data-i="${i}"><img src="assets/album/${f}" alt="Photo de soirée Heroes of the Night ${i + 1}" loading="lazy"></button>`).join('');
+  if (D.album.length <= FIRST) more.parentElement.remove();
+  more.addEventListener('click', () => { album.classList.add('all'); more.parentElement.remove(); });
+  let cur = 0;
+  const show = i => { cur = (i + D.album.length) % D.album.length; lbImg.src = 'assets/album/' + D.album[cur]; };
+  album.addEventListener('click', ev => { const b = ev.target.closest('.shot'); if (!b) return; show(+b.dataset.i); lb.hidden = false; document.body.style.overflow = 'hidden'; });
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = () => show(cur - 1);
+  lb.querySelector('.lb-next').onclick = () => show(cur + 1);
+  lb.addEventListener('click', ev => { if (ev.target === lb) close(); });
+  addEventListener('keydown', ev => { if (lb.hidden) return; if (ev.key === 'Escape') close(); if (ev.key === 'ArrowLeft') show(cur - 1); if (ev.key === 'ArrowRight') show(cur + 1); });
+})();
+</script>
+</body>
+</html>

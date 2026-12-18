@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artiste · HOTN Agency</title>
+<link rel="icon" href="assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="en" href="en/artiste.html">
+</head>
+<body data-page="agence">
+<main id="main">
+<header class="page-head" id="head">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Accueil</a> / <a href="agence.html">Agence</a> / <span id="crumb"></span></p>
+    <div class="artist-hero" id="hero" style="margin-top:28px"></div>
+  </div>
+</header>
+
+<section class="tight" id="mediaSec" hidden>
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:34px"><h2>Photos &amp; vidéos</h2></div>
+    <div class="media" id="media"></div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap split">
+    <div class="reveal">
+      
+      <h2 style="margin:14px 0 22px" id="bookTitle"></h2>
+      <p class="lead">Le formulaire prépare un e-mail complet vers <a id="mail" href="#"></a>. Vous n'avez plus qu'à l'envoyer.</p>
+    </div>
+    <form class="form panel cut reveal" data-mailto="Booking DJ" novalidate>
+      <div class="field"><label for="b-artist">Artiste</label><input id="b-artist" name="subject" readonly></div>
+      <div class="field"><label for="b-date">Date de l'évènement <i>*</i></label><input id="b-date" type="date" required></div>
+      <div class="field"><label for="b-city">Ville et lieu <i>*</i></label><input id="b-city" required></div>
+      <div class="field"><label for="b-type">Type d'évènement</label><select id="b-type"><option value="">Choisir</option><option>Club</option><option>Festival</option><option>Soirée privée</option><option>Mariage / EVJF-G</option><option>Évènement étudiant</option><option>Entreprise</option><option>Autre</option></select></div>
+      <div class="field"><label for="b-name">Nom <i>*</i></label><input id="b-name" required autocomplete="name"></div>
+      <div class="field"><label for="b-email">E-mail <i>*</i></label><input id="b-email" type="email" required autocomplete="email"></div>
+      <div class="field full"><label for="b-msg">Votre projet</label><textarea id="b-msg" placeholder="Horaires, durée du set, nombre de personnes, ambiance recherchée…"></textarea></div>
+      <div class="full"><button class="btn cut" type="submit">Préparer ma demande</button></div>
+      <p class="msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="tight band" id="groupSec" hidden>
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:34px"><h2 id="groupTitle"></h2></div>
+    <div class="djs" id="group"></div>
+  </div>
+</section>
+
+<section class="tight band">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:34px"><h2>Le roster</h2><a class="textlink" href="agence.html">Heroes Agency →</a></div>
+    <div class="djs" id="others"></div>
+  </div>
+</section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>
+(() => {
+  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
+  const all = [...D.residents, ...(D.talents || [])], M = all.filter(x => x.group);
+  const r = all.find(x => x.slug === new URLSearchParams(location.search).get('a'));
+  const card = o => `<article class="dj cut" style="--c:${C[o.color]}">
+      <a class="pic" href="artiste.html?a=${o.slug}"><img src="${o.photo}" alt="${esc(o.name)}" loading="lazy" style="object-position:${o.pos || '50% 20%'}"></a>
+      <div class="info"><h3>${esc(o.name)}</h3><span class="role">${esc(o.role)}</span><a class="btn ghost cut sm" href="artiste.html?a=${o.slug}">Voir la fiche</a></div>
+    </article>`;
+  $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
+  let parent = null, group = [];
+  if (!r) {
+    $('#crumb').textContent = 'Introuvable';
+    $('#hero').innerHTML = `<div><h1>Artiste introuvable</h1><p class="lead">Ce lien ne correspond à aucun artiste. <a class="textlink" href="agence.html">Voir tout le roster →</a></p></div>`;
+    $('#booking').remove();
+  } else {
+    parent = r.group ? all.find(x => x.slug === r.group) : null;
+    document.title = `${r.name} · Heroes Agency`;
+    $('#head').style.setProperty('--c', C[r.color]);
+    $('#crumb').innerHTML = (parent ? `<a href="artiste.html?a=${parent.slug}">${esc(parent.name)}</a> / ` : '') + esc(r.name);
+    $('#hero').style.setProperty('--c', C[r.color]);
+    $('#hero').innerHTML = `
+      <div class="artist-photo cut"><img src="${r.photo}" alt="${esc(r.name)}" style="object-position:${r.pos || '50% 20%'}"></div>
+      <div><span class="tag">Heroes Agency</span><h1 style="margin:22px 0 10px;max-width:none">${esc(r.name)}</h1>
+        <p class="label" style="color:var(--c)">${esc(r.role)}</p>
+        ${r.bio ? `<p class="lead" style="margin-top:20px">${esc(r.bio)}</p>` : ''}
+        ${(r.styles || []).length ? `<div class="chips big" style="margin-top:22px">${r.styles.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+        <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn cut" href="#booking">Booker ${esc(r.name)}</a>${r.presskit ? `<a class="btn ghost cut" href="${esc(r.presskit)}" target="_blank" rel="noopener">Presskit ↗</a>` : ''}<a class="btn ghost cut" href="mailto:${D.contact}">${D.contact}</a></p></div>`;
+    $('#bookTitle').textContent = `Booker ${r.name}`;
+    $('#b-artist').value = r.name;
+
+    // Photos et vidéos : chemin d'image, fichier .mp4/.webm, ou lien YouTube / Vimeo
+    const media = r.media || [];
+    if (media.length) {
+      $('#mediaSec').hidden = false;
+      $('#media').innerHTML = media.map(m => {
+        const yt = m.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/), vm = m.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+        if (yt || vm) return `<div class="m vid cut"><iframe src="${yt ? 'https://www.youtube-nocookie.com/embed/' + yt[1] : 'https://player.vimeo.com/video/' + vm[1]}" title="${esc(r.name)}" allow="fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
+        if (/\.(mp4|webm)$/i.test(m)) return `<div class="m vid cut"><video src="${esc(m)}" controls preload="metadata" playsinline></video></div>`;
+        return `<a class="m cut" href="${esc(m)}" target="_blank" rel="noopener"><img src="${esc(m)}" alt="${esc(r.name)}" loading="lazy"></a>`;
+      }).join('');
+    }
+
+    // Groupe : sur la page du groupe, ses membres ; sur la page d'un membre, le groupe et les autres membres
+    const kids = M.filter(m => m.group === r.slug);
+    group = kids.length ? kids : parent ? [parent, ...M.filter(m => m.group === parent.slug && m !== r)] : [];
+    if (group.length) {
+      $('#groupSec').hidden = false;
+      $('#groupTitle').textContent = kids.length ? 'Les membres' : parent.name;
+      $('#group').innerHTML = group.map(card).join('');
+    }
+  }
+  $('#others').innerHTML = D.residents.filter(x => x !== r && !group.includes(x)).map(card).join('');
+})();
+</script>
+</body>
+</html>

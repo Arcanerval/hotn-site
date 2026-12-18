@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special edition · Heroes of the Night</title>
+<link rel="icon" href="../assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<link rel="alternate" hreflang="fr" href="../edition.html">
+</head>
+<body data-page="soirees">
+<main id="main">
+<header class="page-head" id="head">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Home</a> / <a href="soirees.html">Parties</a> / <span id="crumb"></span></p>
+    <h1 id="title"></h1>
+    <p class="lead" id="tagline"></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap" id="sheets"></div>
+</section>
+
+<section class="tight band">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:34px"><h2>Special Editions</h2></div>
+    <div class="editions reveal" id="others"></div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="callout cut reveal">
+      <div style="flex:1 1 360px"><h3>Privates</h3><p style="margin-top:8px;color:#CFCBE3">Weddings / Hen Parties · Birthdays / Private Parties · Student integration weekends · Seminars</p></div>
+      <a class="btn cut" id="quote" href="privatiser.html">Get a quote</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="../js/data.js"></script>
+<script src="../js/data.en.js"></script>
+<script src="../js/site.js"></script>
+<script>
+(() => {
+  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
+  const slug = new URLSearchParams(location.search).get('e');
+  const ed = D.editions.find(x => x.slug === slug);
+  if (!ed) {
+    $('#title').textContent = 'Edition not found';
+    $('#tagline').innerHTML = 'This link doesn\'t match any of our editions. <a class="textlink" href="soirees.html#editions">See all editions →</a>';
+    $('#sheets').closest('section').remove();
+  } else {
+    document.title = `${ed.name} · Heroes of the Night`;
+    $('#head').style.setProperty('--c', C[ed.color]);
+    $('#crumb').textContent = ed.name;
+    $('#title').textContent = ed.name;
+    $('#tagline').textContent = ed.tagline;
+    $('#quote').href = 'privatiser.html?concept=' + encodeURIComponent(ed.name);
+    const chips = (dates, links = {}) => dates.map(d => links[d]
+      ? `<a class="date-chip" href="${links[d]}" target="_blank" rel="noopener">${D.fmtDate(d).replace(/\./g, '/')}</a>`
+      : `<span class="date-chip">${D.fmtDate(d).replace(/\./g, '/')}</span>`).join('');
+    $('#sheets').innerHTML = `<img class="ed-logo reveal" src="${ed.logo}" alt="">` + ed.parts.map(p => `
+      <article class="tcard wide cut reveal" style="--c:${C[ed.color]}">
+        <div class="ph"><img src="${p.img}" alt="${esc(p.name)} poster" loading="lazy"></div>
+        <div class="body">
+          <h3>${esc(p.name)}</h3>
+          <dl><dt>Atmosphere</dt><dd>${esc(p.ambiance)}</dd><dt>Music</dt><dd>${p.music.map(esc).join('<br>')}</dd>
+            <dt>Dress code</dt><dd>${esc(p.dresscode)}</dd><dt>Events</dt><dd class="dates">${chips(p.dates, p.links)}</dd></dl>
+        </div>
+      </article>`).join('');
+  }
+  $('#others').innerHTML = D.editions.filter(x => x !== ed).map(e =>
+    `<a class="edition cut has-logo" style="--c:${C[e.color]}" href="edition.html?e=${e.slug}"><img class="logo" src="${e.logo}" alt="${esc(e.name)}" loading="lazy"><h3 class="sr-only">${esc(e.name)}</h3><p>${esc(e.tagline)}</p><span class="go">Discover →</span></a>`).join('');
+})();
+</script>
+</body>
+</html>

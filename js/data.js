@@ -1,0 +1,130 @@
+// Tout le contenu du site. On modifie ici, toutes les pages suivent.
+window.HOTN = {
+  contact: "contact@heroesofthenight.fr",
+  photos: "communaute.html#vous",
+  // Album photo (page Communauté). Pour ajouter une photo : la déposer dans assets/album/ et ajouter son nom à la liste.
+  album: ["hotn-01.webp", "hotn-02.webp", "hotn-03.webp", "hotn-04.webp", "hotn-05.webp", "hotn-06.webp", "hotn-07.webp", "hotn-08.webp", "hotn-09.webp", "hotn-10.webp", "hotn-11.webp", "hotn-12.webp", "hotn-13.webp", "hotn-14.webp", "hotn-15.webp", "hotn-16.webp", "hotn-17.webp", "hotn-18.webp", "hotn-19.webp", "hotn-20.webp", "hotn-21.webp", "hotn-22.webp", "hotn-23.webp", "hotn-24.webp", "hotn-25.webp", "hotn-26.webp", "hotn-27.webp", "hotn-28.webp", "hotn-29.webp", "hotn-30.webp", "hotn-31.webp", "hotn-32.webp", "hotn-33.webp", "hotn-34.webp", "hotn-35.webp", "hotn-36.webp", "hotn-37.webp", "hotn-38.webp", "hotn-39.webp", "hotn-40.webp", "hotn-41.webp", "hotn-42.webp", "hotn-43.webp", "hotn-44.webp", "hotn-45.webp", "hotn-46.webp", "hotn-47.webp", "hotn-48.webp", "hotn-49.webp", "hotn-50.webp"],
+  socials: [
+    { name: "Instagram", url: "https://www.heroesofthenight.fr/website/social/instagram" },
+    { name: "TikTok", url: "https://www.tiktok.com/@hotnfr" },
+    { name: "YouTube", url: "https://www.heroesofthenight.fr/website/social/youtube" }
+  ],
+
+  // Prochaines dates. La première à venir alimente le compte à rebours de l'accueil.
+  upcoming: [
+    {
+      title: "HOTN × Kodz Club", kind: "Special Edition",
+      start: "2026-12-04T23:00:00+01:00", end: "2026-12-05T06:00:00+01:00",
+      dateLabel: "Ven. 04.12.2026", hours: "23h → 6h", venue: "Kodz Club", city: "Lille",
+      lineup: [
+        { name: "CØDEX" }, { name: "D-FREK" }, { name: "EL DESPERADO" },
+        { name: "FARFACID", live: true }, { name: "NOZYTRIP" },
+        { name: "ORGAN'", live: true }, { name: "SKEPTX" }
+      ],
+      ticketsUrl: "#billetterie", // À REMPLACER par le vrai lien de billetterie
+      poster: "assets/affiche-kodz.webp"
+    }
+  ],
+
+  // Textes ORIGINAUX de l'accueil heroesofthenight.fr, mot pour mot (ne pas réécrire).
+  // short = bandeau d'icônes, html = grands blocs avec photo. Photos servies par le site actuel.
+  pillars: [
+    { key: "themes", title: "Évènements à thème", short: "Décoration, objets gonflables, animations, déguisements, performers…", color: "violet", href: "soirees.html",
+      photo: "https://www.heroesofthenight.fr/web/image/4207-82d6c650/Sans%20titre%20%281%29.png", alt: "Foule en soirée sous les lumières",
+      html: "<p>Des soirées à thème immersives, festives et décomplexées, où chacun peut se réinventer.</p><p>Inspirées des soirées étudiantes américaines et des nuits d’Ibiza, nos événements sont pensés pour libérer les corps et les imaginaires.</p><p><strong>Chez HOTN, se déguiser, se maquiller ou briller n’est jamais une obligation. C’est une liberté.</strong></p><p>Chaque thème est une invitation à oser être qui vous voulez, ou qui vous n’avez jamais osé être.</p><p>Un lieu, une nuit, une vibration commune.</p>" },
+    { key: "values", title: "Valeurs", short: "P.L.U.R, ouverture d'esprit, tolérance, bienveillance...", color: "yellow", href: "communaute.html#valeurs",
+      photo: "https://www.heroesofthenight.fr/web/image/4209-ed00ad3f/Sans%20titre.png", alt: "Signe peace & love lumineux au-dessus de la foule",
+      html: "<p>Chez HOTN, on célèbre la liberté. La liberté d’être soi, de se transformer, de se dépasser, ou de simplement exister sans masque ni attente.</p><p>Ici, il n’y a pas de regard pesant, pas de norme imposée, pas de pression à performer. Juste un espace où l’on peut briller, danser, lâcher prise, rêver plus fort.</p><p>On croit en une fête inclusive, joyeuse, radicalement bienveillante. Une fête où toutes les identités ont leur place.</p><p>Où la créativité est un langage.</p><p>Et où le respect est la base de tout.</p><p><strong>HOTN n’impose pas un style : il accueille tous les possibles.</strong></p>" },
+    { key: "music", title: "Musique électronique", short: "EDM, Bass Music, Hard Music, Techno, Trance, House, Electro...", color: "blue", href: "soirees.html",
+      photo: "https://www.heroesofthenight.fr/web/image/4210-524323c3/Sans%20titre%20%282%29.png", alt: "Platines de DJ éclairées",
+      html: "<p>La musique est l'énergie vitale de chaque soirée HOTN.</p><p>Pas de playlist prévisible ni de hits recyclés : nos DJs construisent des voyages sonores pensés pour l’instant. Des basses profondes, des rythmes hybrides, de l’électro tribale, du groove spatial, de la trance organique… Chaque set est une narration vivante.</p><p>On danse dans la lumière, on vibre dans l’ombre. Le son vous prend, vous porte, vous traverse.</p><p>Chez nous, la musique n'est pas une ambiance : <strong>c'est la colonne vertébrale de la nuit.</strong></p>" },
+    { key: "community", title: "Communauté", short: "Fidélité, cadeaux, goodies, concours, réductions...", color: "magenta", href: "communaute.html",
+      photo: "https://www.heroesofthenight.fr/web/image/4208-89715bb0/Sans%20titre%20%28Affiche%20%28portrait%29%29%20%282%29.png", alt: "Mains réunies au centre d'un cercle",
+      html: "<p>Notre communauté est un mélange vivant de personnalités libres et passionnées, venues pour créer des souvenirs. On encourage les rencontres, les complicités, les moments qui marquent. <strong>Si des groupes d’amis, des couples ou des souvenirs joyeux se forment grâce à nous, alors le pari est réussi.</strong></p><p>On aime récompenser l’énergie que vous mettez dans vos tenues : concours de déguisements, goodies, surprises, carte de fidélité... On fait tout pour que vous reveniez avec le feu au cœur.</p><p>Et on vous réserve encore des artistes, des ambiances et des idées tant qu’il nous en reste. (Spoiler : il nous en reste beaucoup.)</p>" }
+  ],
+  // Ordre des grands blocs sur l'accueil d'origine
+  pillarOrder: ["themes", "music", "values", "community"],
+
+  partners: [
+    { name: "Ambertek Makeup", logo: "https://www.heroesofthenight.fr/web/image/5505-a84c569a/Design%20sans%20titre.webp" },
+    { name: "WeCheers", logo: "https://www.heroesofthenight.fr/web/image/5173-ad6e72db/cropped-WeCheers-posts_-3-1.webp" },
+    { name: "Histoire d'Herbes", logo: "https://www.heroesofthenight.fr/web/image/5175-f3fb81e4/cropped-logo-1.webp" },
+    { name: "Party", logo: "https://www.heroesofthenight.fr/web/image/5187-210ed061/image0.webp" }
+  ],
+  about: "Nous sommes une agence évènementielle dont l'objet principal est l'organisation de soirées à thème avec de la musique électronique.",
+
+  themes: [
+    { slug: "pyjamas", img: "assets/soirees/pyjamas.webp", links: { "2025-03-21": "https://shotgun.live/fr/events/heroes-of-the-pyjamas", "2025-12-06": "https://shotgun.live/fr/events/heroes-of-the-pyjamas-invites-d-frek" }, name: "Pyjamas", ambiance: "Pyjama Party", music: ["Hardcore / Frenchcore", "Hardstyle / Uptempo"], dresscode: "Pyjama, robe de chambre, kigurumi, lingerie", dates: ["2025-03-21", "2025-12-06"], color: "violet" },
+    { slug: "angels-demons", img: "assets/soirees/angels-demons.webp", links: {  }, name: "Angels & Demons", ambiance: "Paradis VS Enfer", music: ["House", "Hard Music"], dresscode: "Ange, prêtre, moine, nonne, démon, sataniste", dates: ["2024-11-29"], color: "yellow" },
+    { slug: "crazy-christmas", img: "assets/soirees/crazy-christmas.webp", links: {  }, name: "Crazy Christmas", ambiance: "Noël", music: ["House / Techno / Bass Music", "Hard Music"], dresscode: "Père / Mère Noël, rouge, vert, hiver", dates: ["2024-12-20"], color: "blue" },
+    { slug: "flashback", img: "assets/soirees/flashback.webp", links: { "2025-09-27": "https://shotgun.live/fr/events/heroes-of-the-flashback" }, name: "Flashback", ambiance: "Années 80 / 90 / 2000", music: ["House", "Peak Time Techno"], dresscode: "Mode des années 80 / 90 / 2000, artistes célèbres", dates: ["2025-09-27"], color: "magenta" },
+    { slug: "fluo-rave", img: "assets/soirees/fluo-rave.webp", links: {  }, name: "Fluo Rave", ambiance: "Rave", music: ["Techno", "Hard Techno"], dresscode: "Fluo, ravewear, techno", dates: ["2025-01-18"], color: "yellow" },
+    { slug: "peace", img: "assets/soirees/peace.webp", links: { "2025-05-07": "https://shotgun.live/fr/events/heroes-of-the-peace-moom-club" }, name: "Peace", ambiance: "Peace & Love", music: ["House", "Tech House"], dresscode: "Hippies, Woodstock", dates: ["2025-05-07"], color: "blue" },
+    { slug: "jungle", img: "assets/soirees/jungle.webp", links: { "2025-05-19": "https://shotgun.live/fr/events/heroes-of-the-jungle" }, name: "Jungle", ambiance: "Aventure dans la jungle", music: ["Dubstep", "Drum & Bass"], dresscode: "Aventurier, archéologue, animal, Maya / Inca / Aztèque", dates: ["2025-05-19"], color: "violet" },
+    { slug: "masquerade", img: "assets/soirees/masquerade.webp", links: { "2025-10-17": "https://shotgun.live/fr/events/heroes-of-the-masquerade" }, name: "Masquerade", ambiance: "Bal masqué", music: ["Hardgroove / Techno", "Trance"], dresscode: "Masques, rouge / noir / doré", dates: ["2025-10-17"], color: "yellow" },
+    { slug: "love", img: "assets/soirees/love.webp", links: {  }, name: "Love", ambiance: "Saint-Valentin", music: ["Trance", "Psytrance"], dresscode: "Rouge, Cupidon, lingerie, cœurs", dates: ["2025-02-14"], color: "magenta" },
+    { slug: "underground", img: "assets/soirees/underground.webp", links: { "2025-11-15": "https://shotgun.live/fr/events/heroes-of-the-underground" }, name: "Underground", ambiance: "Métro abandonné", music: ["Tekno / Hardtek", "Uptempo"], dresscode: "Ravewear, techwear, techno, agent de métro", dates: ["2025-11-15"], color: "blue" },
+    { slug: "pirates", img: "assets/soirees/pirates.webp", links: { "2026-01-10": "https://shotgun.live/fr/events/heroes-of-the-pirates" }, name: "Pirates", ambiance: "Pirates", music: ["Drum & Bass", "Neurofunk"], dresscode: "Pirates, corsaires, sirène, habitant des Caraïbes", dates: ["2026-01-10"], color: "violet" },
+    { slug: "usa", img: "assets/soirees/usa.webp", links: { "2025-05-24": "https://shotgun.live/fr/events/heroes-of-the-kaywest" }, name: "USA", ambiance: "Soirée américaine", music: ["Techno / Hard Techno", "Hard Music"], dresscode: "Star américaine, basketteur, cow-boy, gangster, rappeur", dates: ["2025-05-24"], color: "blue" }
+  ],
+
+  // Concepts à part, chacun avec sa page (edition.html?e=slug)
+  editions: [
+    { slug: "pool-party", logo: "assets/soirees/ed-pool-party.webp", name: "Heroes of the Pool Party", year: "2022", tagline: "Notre fameuse Pool Party !", color: "blue",
+      parts: [{ img: "assets/soirees/part-pool-party.webp", links: {  }, name: "Pool Party", ambiance: "Pool Party", music: ["Hardstyle"], dresscode: "Maillot de bain, bouée, déguisement été", dates: ["2022-08-28"] }] },
+    { slug: "nawak", logo: "assets/soirees/ed-nawak.webp", name: "NAWAK!", tagline: "Les soirées où règnent la folie !", color: "yellow",
+      parts: [
+        { img: "assets/soirees/part-nawak-1.webp", links: { "2025-02-21": "https://shotgun.live/fr/events/nawak" }, name: "NAWAK!", ambiance: "Internet (memes, références)", music: ["Techno / Hard Techno / Acidcore"], dresscode: "Personnalité d'internet, mélanges de déguisements", dates: ["2025-02-21"] },
+        { img: "assets/soirees/part-nawak-2.webp", links: { "2025-04-11": "https://shotgun.live/fr/events/nawak-vol-2-invite-ntbr-al-sinatra" }, name: "NAWAK 2!", ambiance: "Fête foraine", music: ["Techno / Hard Techno / Hardtek / Tekno"], dresscode: "Fête foraine, cirque, carnaval", dates: ["2025-04-11"] }
+      ] },
+    { slug: "walking-dieze", logo: "assets/soirees/ed-walking-dieze.webp", name: "The Walking Dièze", year: "2025", tagline: "Notre festival horrifique !", color: "violet",
+      parts: [{ img: "assets/soirees/part-walking-dieze.webp", links: { "2025-06-06": "https://shotgun.live/fr/events/the-walking-dieze" }, name: "The Walking Dièze", ambiance: "Manoir hanté, cimetière de zombies", music: ["Techno / Hard Techno / Tekno", "Hardcore / Uptempo"], dresscode: "Halloween, zombie, horreur", dates: ["2025-06-06"] }] },
+    { slug: "copacabana", logo: "assets/soirees/ed-copacabana.webp", name: "Les Soirées Sauvages : Copacabana", year: "2025", tagline: "Notre Beach Party écologique !", color: "magenta",
+      parts: [{ img: "assets/soirees/part-copacabana.webp", links: { "2025-08-07": "https://shotgun.live/fr/events/les-soirees-sauvage-edition-copacabana" }, name: "Copacabana", ambiance: "Plage brésilienne", music: ["House / Techno"], dresscode: "Maillot de bain, tenue brésilienne", dates: ["2025-08-07"] }] }
+  ],
+
+  // Roster Heroes Agency. bio / styles / presskit / media vides = à compléter.
+  // group = membre d'un groupe, bookable en solo (sa fiche renvoie au groupe et inversement).
+  // presskit = lien (URL) ; media = photos (chemin dans assets/) ou vidéos (lien YouTube / Vimeo, ou fichier .mp4).
+  residents: [
+    { slug: "arka", name: "ARKA", photo: "assets/agence/arka.webp", role: "CEO & Directeur Artistique",
+      bio: "En plus de son poste de CEO et Directeur Artistique, Arka fait découvrir son amour de la musique électronique aux autres en étant directement derrière les platines.",
+      styles: ["Techno", "Drum and Bass", "Frenchcore", "EDM", "Hardstyle", "Deep House"], color: "blue" },
+    { slug: "umbria", name: "UMBRIA", photo: "assets/agence/umbria.webp", role: "DJ",
+      bio: "Ne vous y méprenez pas, Umbria n'a rien d'une petite fleur délicate. 160 BPM pour elle, c'est le minimum syndical.",
+      styles: ["Hard Techno", "Hardcore", "Uptempo"], color: "magenta" },
+    { slug: "om31a", name: "OM3:1A", photo: "assets/agence/om31a.webp", pos: "50% 12%", role: "Groupe", bio: "", styles: [], color: "yellow" },
+    { slug: "dobber", group: "om31a", name: "DØBBER", photo: "assets/agence/dobber.webp", pos: "50% 25%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
+    { slug: "arkl", group: "om31a", name: "Λ-RKL", photo: "assets/agence/arkl.webp", pos: "50% 20%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
+    { slug: "valpares", group: "om31a", name: "VALPARES", photo: "assets/agence/valpares.webp", pos: "50% 15%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
+    { slug: "37-cartes", name: "37 CARTES", photo: "assets/agence/37cartes.webp", pos: "50% 8%", role: "DJ", bio: "", styles: [], color: "blue" }
+  ],
+  // Autres talents proposés aux organisateurs (photographes, performers, vidéastes, stands…).
+  // Chaque talent a sa page artiste.html?a=slug : mêmes champs que le roster (bio, styles, presskit, media).
+  talents: [
+    { slug: "aiden", name: "AIDEN", role: "Photographe", photo: "assets/agence/aiden.webp", pos: "50% 10%", status: "Disponible", bio: "", styles: [], presskit: "", media: [], color: "yellow" }
+  ],
+
+  // « NOS TYPES D'EVENEMENTS » : textes originaux
+  formats: [
+    { name: "PRIVATES", items: ["Mariages / EVJF-G", "Anniversaires / Soirées privées", "Week-end intégration étudiants", "Séminaires"], note: "Pour réaliser un devis", cta: "Contactez nous", href: "privatiser.html#devis", color: "magenta" },
+    { name: "HEROES PARTIES", items: ["Piochées dans tous nos thèmes", "Adaptées aux saisons / aux fêtes du calendrier", "Thèmes uniques ou répétables", "Styles de musiques variés"], note: "Dates à consulter dans notre", cta: "Agenda", href: "agenda.html", color: "violet" },
+    { name: "SPECIAL EDITIONS", items: ["Afters officiels d'évènements", "Partenariats / Collaborations", "Voyages", "Pool / Beach / Boat / Bus Party"], note: "Dates à consulter dans notre", cta: "Agenda", href: "agenda.html", color: "blue" }
+  ],
+
+
+  team: [
+    { photo: "assets/apropos/niko.webp", name: "Niko PRADES", role: ["Fondateur et CEO", "Directeur Artistique"] },
+    { photo: "assets/apropos/johann.webp", name: "Johann KOCH", role: ["COO - Agent Artistique", "Relations Publiques"] },
+    { photo: "assets/apropos/kenzi.webp", name: "Kenzi IDIR", role: ["Associé - Chef de projet Heroes Media"] }
+  ],
+
+  history: [
+    { year: "2012", text: "L'idée germe lors des premières sorties en boîte du fondateur, et devient le sujet de ses premières études." },
+    { year: "2017", text: "Premières soirées informelles en extérieur, de 20 à 60 personnes : Heroes of the Night, of the Lake, of the Beach." },
+    { year: "2021", text: "Après le covid, l'envie de faire plus officiel : l'association naît en novembre." },
+    { year: "2024", text: "L'entreprise voit le jour à l'été, le projet est lancé officiellement à la rentrée." }
+  ]
+};
+
+window.HOTN.colors = { blue: "#288CFF", violet: "#AA46FF", yellow: "#FFD628", magenta: "#F546B9" };
