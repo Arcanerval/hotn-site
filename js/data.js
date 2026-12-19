@@ -115,9 +115,9 @@ window.HOTN = {
 
 
   team: [
-    { photo: "assets/apropos/niko.webp", name: "Niko PRADES", role: ["Fondateur et CEO", "Directeur Artistique"] },
-    { photo: "assets/apropos/johann.webp", name: "Johann KOCH", role: ["COO - Agent Artistique", "Relations Publiques"] },
-    { photo: "assets/apropos/kenzi.webp", name: "Kenzi IDIR", role: ["Associé - Chef de projet Heroes Media"] }
+    { photo: "assets/apropos/niko.webp", name: "Niko PRADES", insta: "https://www.instagram.com/nikoprades/", role: ["Fondateur et CEO", "Directeur Artistique"] },
+    { photo: "assets/apropos/johann.webp", name: "Johann KOCH", insta: "https://www.instagram.com/coo.ked_/", role: ["COO - Agent Artistique", "Relations Publiques"] },
+    { photo: "assets/apropos/kenzi.webp", name: "Kenzi IDIR", insta: "https://www.instagram.com/zikencesson/", role: ["Associé - Chef de projet Heroes Media"] }
   ],
 
   history: [

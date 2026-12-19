@@ -84,7 +84,7 @@
   const D = HOTN, $ = s => document.querySelector(s), esc = D.esc;
   $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
   $('#socials').innerHTML = D.socials.map(s => `<a href="${s.url}" target="_blank" rel="noopener">${D.icon(s.name)}<span>${s.name}</span></a>`).join('');
-  $('#team').innerHTML = D.team.map(m => `<div class="member cut">${m.photo ? `<img src="${m.photo}" alt="${esc(m.name)}" loading="lazy">` : ''}<b>${esc(m.name)}</b><span>${[].concat(m.role).map(esc).join('<br>')}</span></div>`).join('');
+  $('#team').innerHTML = D.team.map(m => `<div class="member cut">${m.photo ? `<img src="${m.photo}" alt="${esc(m.name)}" loading="lazy">` : ''}<b>${esc(m.name)}</b><span>${[].concat(m.role).map(esc).join('<br>')}</span>${m.insta ? `<a class="insta" href="${m.insta}" target="_blank" rel="noopener">${D.icon('Instagram')}<span>@${m.insta.split('/').filter(Boolean).pop()}</span></a>` : ''}</div>`).join('');
   const s = new URLSearchParams(location.search).get('sujet');
   if (s) $('#m-subject').value = s;
 })();

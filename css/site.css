@@ -854,3 +854,6 @@ button.aftermovie{width:100%;padding:0;border:0;background:none;cursor:pointer;f
 .vbox .lb-close:hover{border-color:var(--yellow);color:var(--yellow)}
 .vbox iframe{display:block;width:min(1100px,92vw,calc((100svh - 140px) * 16 / 9));aspect-ratio:16/9;height:auto;border:0;background:#000;outline:1.5px solid var(--line)}
 .vbox iframe[hidden],.vbox video[hidden]{display:none}
+.member .insta{display:inline-flex;align-items:center;gap:8px;margin:14px 18px 0;padding:0;font:700 13px/1 var(--ui);text-decoration:none;color:var(--ink)}
+.member .insta span{padding:0;font-size:13px;color:inherit}
+.member .insta:hover{color:var(--yellow)}
