@@ -869,3 +869,5 @@ button.aftermovie{width:100%;padding:0;border:0;background:none;cursor:pointer;f
 .vbox figcaption a{color:var(--yellow);font-weight:700}
 .vbox .lb-close{position:absolute;top:14px;right:14px;background:none;border:1.5px solid var(--line);color:var(--ink);width:44px;height:44px;font:400 30px/1 var(--body);cursor:pointer}
 .vbox .lb-close:hover{border-color:var(--yellow);color:var(--yellow)}
+.vbox iframe{display:block;width:min(1100px,92vw,calc((100svh - 140px) * 16 / 9));aspect-ratio:16/9;height:auto;border:0;background:#000;outline:1.5px solid var(--line)}
+.vbox iframe[hidden],.vbox video[hidden]{display:none}

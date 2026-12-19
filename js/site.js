@@ -315,6 +315,8 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   const tag = `<span class="am-tag" aria-hidden="true">${PLAY}Aftermovie</span>`;
   D.poster = (imgHtml, item, name) => {
     const url = item && item.aftermovie, video = item && item.video;
+    const yt = url && (url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/) || [])[1];
+    if (yt && !video) return `<button type="button" class="aftermovie" data-yt="${yt}" data-src="${url}" data-name="${D.esc(name)}" aria-label="${D.esc(t(`Voir l'aftermovie de ${name}`, `Watch the ${name} aftermovie`))}">${imgHtml}${tag}</button>`;
     if (video) return `<button type="button" class="aftermovie" data-video="${R + video}" data-src="${url || ''}" data-name="${D.esc(name)}" aria-label="${D.esc(t(`Voir l'aftermovie de ${name}`, `Watch the ${name} aftermovie`))}">${imgHtml}${tag}</button>`;
     if (!url) return imgHtml;
     const where = /instagram\.com/.test(url) ? 'Instagram' : /youtu\.?be/.test(url) ? 'YouTube' : '';
@@ -322,18 +324,18 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
     return `<a class="aftermovie" href="${url}" target="_blank" rel="noopener" aria-label="${D.esc(label)}">${imgHtml}${tag}</a>`;
   };
   // Lecteur plein écran
-  let box, vid, link, title, back;
-  const close = () => { if (!box || box.hidden) return; vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; document.body.style.overflow = ''; back && back.focus(); };
+  let box, vid, frame, link, title, back;
+  const close = () => { if (!box || box.hidden) return; vid.pause(); vid.removeAttribute('src'); vid.load(); frame.removeAttribute('src'); box.hidden = true; document.body.style.overflow = ''; back && back.focus(); };
   const open = btn => {
     if (!box) {
       box = document.createElement('div');
       box.className = 'vbox'; box.hidden = true;
       box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
       box.innerHTML = `<button class="lb-close" type="button" aria-label="${t('Fermer', 'Close')}">×</button>
-        <figure><video controls playsinline preload="auto"></video>
+        <figure><video controls playsinline preload="auto"></video><iframe title="Aftermovie" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen hidden></iframe>
         <figcaption><b></b><a target="_blank" rel="noopener">${t('Voir sur Instagram', 'See it on Instagram')}</a></figcaption></figure>`;
       document.body.append(box);
-      vid = box.querySelector('video'); link = box.querySelector('figcaption a'); title = box.querySelector('figcaption b');
+      vid = box.querySelector('video'); frame = box.querySelector('iframe'); link = box.querySelector('figcaption a'); title = box.querySelector('figcaption b');
       box.querySelector('.lb-close').onclick = close;
       box.addEventListener('click', ev => { if (ev.target === box) close(); });
       addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
@@ -342,9 +344,12 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
     title.textContent = 'Aftermovie · ' + btn.dataset.name;
     box.setAttribute('aria-label', title.textContent);
     link.hidden = !btn.dataset.src; if (btn.dataset.src) { link.href = btn.dataset.src; link.textContent = /youtu\.?be/.test(btn.dataset.src) ? t('Voir sur YouTube', 'See it on YouTube') : t('Voir sur Instagram', 'See it on Instagram'); }
-    vid.src = btn.dataset.video;
+    const yt = btn.dataset.yt;
+    vid.hidden = !!yt; frame.hidden = !yt;
+    if (yt) frame.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    else vid.src = btn.dataset.video;
     box.hidden = false; document.body.style.overflow = 'hidden';
-    vid.play().catch(() => {});
+    if (!yt) vid.play().catch(() => {});
     box.querySelector('.lb-close').focus();
   };
   document.addEventListener('click', ev => { const b = ev.target.closest('button.aftermovie'); if (b) open(b); });
