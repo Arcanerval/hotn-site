@@ -276,13 +276,31 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   // Carrousel horizontal : les premières photos, flèches + glisser au doigt / à la molette
   D.mountCarousel = (root, n = 16) => {
     root.innerHTML = `<div class="car-track" tabindex="0" aria-label="${t('Photos de soirées, faire défiler', 'Party photos, scroll')}">${shots(D.album.slice(0, n), 'car-shot')}</div>
-      <button class="car-btn prev" type="button" aria-label="${t('Photos précédentes', 'Previous photos')}">‹</button>
-      <button class="car-btn next" type="button" aria-label="${t('Photos suivantes', 'Next photos')}">›</button>`;
+      <button class="car-btn prev" type="button" aria-label="${t('Photos précédentes', 'Previous photos')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></button>
+      <button class="car-btn next" type="button" aria-label="${t('Photos suivantes', 'Next photos')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></button>`;
     const track = root.querySelector('.car-track'), prev = root.querySelector('.prev'), next = root.querySelector('.next');
     const step = dir => track.scrollBy({ left: dir * track.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     prev.onclick = () => step(-1); next.onclick = () => step(1);
     const sync = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
     track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    // Glisser à la souris (au doigt, le défilement natif suffit) ; un glisser n'ouvre pas la photo
+    let x0 = 0, s0 = 0, drag = false, moved = false;
+    track.addEventListener('pointerdown', ev => {
+      if (ev.pointerType !== 'mouse' || ev.button !== 0) return;
+      drag = true; moved = false; x0 = ev.clientX; s0 = track.scrollLeft;
+    });
+    addEventListener('pointermove', ev => {
+      if (!drag) return;
+      const dx = ev.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('dragging'); }
+      if (moved) { track.scrollLeft = s0 - dx; ev.preventDefault(); }
+    });
+    addEventListener('pointerup', () => {
+      if (!drag) return; drag = false;
+      if (moved) { track.classList.remove('dragging'); const w = track.querySelector('.car-shot').offsetWidth + 12; track.scrollTo({ left: Math.round(track.scrollLeft / w) * w, behavior: 'smooth' }); }
+    });
+    track.addEventListener('click', ev => { if (moved) { ev.stopPropagation(); ev.preventDefault(); moved = false; } }, true);
+    track.addEventListener('dragstart', ev => ev.preventDefault());
     bind(track);
   };
   // Grille de toutes les photos

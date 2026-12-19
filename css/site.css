@@ -817,13 +817,17 @@ h2 .glow-b,h2 .glow-v,h2 .glow-y,h2 .glow-m{color:inherit}
 .car-shot{display:block;padding:0;border:0;background:var(--night-2);cursor:zoom-in;scroll-snap-align:start;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
 .car-shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .2s}
 .car-shot:hover img{opacity:.85}
-.car-btn{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;background:rgba(8,7,14,.88);border:1.5px solid var(--line);color:var(--ink);font:400 30px/1 var(--body);cursor:pointer;z-index:2;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.car-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.car-track{cursor:grab;user-select:none;-webkit-user-select:none}
+.car-track.dragging{cursor:grabbing;scroll-snap-type:none}
+.car-track.dragging .car-shot{pointer-events:none}
+.car-btn{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);width:58px;height:58px;display:grid;place-items:center;background:var(--yellow);border:0;color:var(--night);cursor:pointer;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.55);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .2s,opacity .2s}
+.car-btn svg{width:26px;height:26px}
+.car-btn:hover{transform:translateY(-50%) scale(1.08)}
 .car-btn:disabled{opacity:0;pointer-events:none}
-.car-btn.prev{left:-14px}.car-btn.next{right:-14px}
+.car-btn.prev{left:10px}.car-btn.next{right:10px}
 @media (max-width:760px){
   .car-track{grid-auto-columns:62vw;gap:8px}
-  .car-btn{display:none}
+  .car-btn{width:44px;height:44px}.car-btn svg{width:20px;height:20px}
 }
 
 /* Affiche avec aftermovie (2026-12-19) */

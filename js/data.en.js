@@ -63,6 +63,10 @@
   E.copacabana.tagline = "Our ecological Beach Party !";
   E.copacabana.name = "The Wild Evenings: Copacabana";
   Object.assign(E.copacabana.parts[0], { ambiance: "Brazilian Beach", dresscode: "Swimsuit, Brazilian outfit" });
+  E['techno-fluo'].tagline = "Our student party!";
+  Object.assign(E['techno-fluo'].parts[0], { ambiance: "Fluorescent theme", dresscode: "Fluo, neon, rave, techno" });
+  E.mashup.tagline = "Our multi-BDE student party!";
+  Object.assign(E.mashup.parts[0], { ambiance: "Multi-BDE student party, free costumes", dresscode: "Fluo, rave, techno, free costumes" });
 
   // Agence
   const A = Object.fromEntries(D.residents.map(r => [r.slug, r]));
