@@ -121,7 +121,7 @@
   }
   if (shown) {
     $('#lineupBlock').innerHTML = `
-      <div class="affiche cut">${D.poster(`<img src="${shown.poster}" alt="Poster: ${esc(shown.title)}, ${esc(shown.dateLabel)}">`, shown.aftermovie, shown.title)}</div>
+      <div class="affiche cut">${D.poster(`<img src="${shown.poster}" alt="Poster: ${esc(shown.title)}, ${esc(shown.dateLabel)}">`, shown, shown.title)}</div>
       <div class="reveal">
         <p class="label">${e ? 'Line-up' : `Last party · ${esc(shown.dateLabel)}`}</p>
         <h2 style="margin:14px 0 30px">${esc(shown.title.split(' × ')[0])} × <span class="glow-b">${esc(shown.venue)}</span></h2>

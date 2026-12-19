@@ -64,7 +64,7 @@
     : `<span class="date-chip">${D.fmtDate(d).replace(/\./g, '/')}</span>`).join('');
   $('#themesGrid').innerHTML = D.themes.map(t =>
     `<article class="tcard cut" id="${t.slug}" style="--c:${C[t.color]}" data-music="${esc(t.music.join(' ').toLowerCase())}">
-      <div class="ph">${D.poster(`<img src="${t.img}" alt="Affiche Heroes of the ${esc(t.name)}" loading="lazy" width="720" height="900">`, t.aftermovie, 'Heroes of the ' + t.name)}</div>
+      <div class="ph">${D.poster(`<img src="${t.img}" alt="Affiche Heroes of the ${esc(t.name)}" loading="lazy" width="720" height="900">`, t, 'Heroes of the ' + t.name)}</div>
       <div class="body">
         <span class="k">Heroes of the</span><h3>${esc(t.name)}</h3>
         <dl><dt>Ambiance</dt><dd>${esc(t.ambiance)}</dd><dt>Musique</dt><dd>${t.music.map(esc).join('<br>')}</dd>

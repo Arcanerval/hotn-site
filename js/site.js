@@ -307,13 +307,48 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   D.mountAlbum = root => { root.innerHTML = shots(D.album, 'shot'); bind(root); };
 })();
 
-// Affiche cliquable : avec un lien d'aftermovie (Instagram ou YouTube), l'affiche l'ouvre dans un nouvel onglet
-HOTN.poster = (imgHtml, url, name) => {
-  if (!url) return imgHtml;
-  const t = HOTN.t, where = /instagram\.com/.test(url) ? 'Instagram' : /youtu\.?be/.test(url) ? 'YouTube' : '';
-  const label = t(`Voir l'aftermovie de ${name}`, `Watch the ${name} aftermovie`) + (where ? ` (${where})` : '');
-  return `<a class="aftermovie" href="${url}" target="_blank" rel="noopener" aria-label="${HOTN.esc(label)}">${imgHtml}<span class="am-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>Aftermovie</span></a>`;
-};
+// Affiche cliquable : avec une vidéo (assets/aftermovies/), elle ouvre l'aftermovie en grand sur le site ;
+// avec seulement un lien Instagram ou YouTube, elle l'ouvre dans un nouvel onglet.
+(function () {
+  const D = window.HOTN, t = D.t, R = D.EN ? '../' : '';
+  const PLAY = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>';
+  const tag = `<span class="am-tag" aria-hidden="true">${PLAY}Aftermovie</span>`;
+  D.poster = (imgHtml, item, name) => {
+    const url = item && item.aftermovie, video = item && item.video;
+    if (video) return `<button type="button" class="aftermovie" data-video="${R + video}" data-src="${url || ''}" data-name="${D.esc(name)}" aria-label="${D.esc(t(`Voir l'aftermovie de ${name}`, `Watch the ${name} aftermovie`))}">${imgHtml}${tag}</button>`;
+    if (!url) return imgHtml;
+    const where = /instagram\.com/.test(url) ? 'Instagram' : /youtu\.?be/.test(url) ? 'YouTube' : '';
+    const label = t(`Voir l'aftermovie de ${name}`, `Watch the ${name} aftermovie`) + (where ? ` (${where})` : '');
+    return `<a class="aftermovie" href="${url}" target="_blank" rel="noopener" aria-label="${D.esc(label)}">${imgHtml}${tag}</a>`;
+  };
+  // Lecteur plein écran
+  let box, vid, link, title, back;
+  const close = () => { if (!box || box.hidden) return; vid.pause(); vid.removeAttribute('src'); vid.load(); box.hidden = true; document.body.style.overflow = ''; back && back.focus(); };
+  const open = btn => {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'vbox'; box.hidden = true;
+      box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+      box.innerHTML = `<button class="lb-close" type="button" aria-label="${t('Fermer', 'Close')}">×</button>
+        <figure><video controls playsinline preload="auto"></video>
+        <figcaption><b></b><a target="_blank" rel="noopener">${t('Voir sur Instagram', 'See it on Instagram')}</a></figcaption></figure>`;
+      document.body.append(box);
+      vid = box.querySelector('video'); link = box.querySelector('figcaption a'); title = box.querySelector('figcaption b');
+      box.querySelector('.lb-close').onclick = close;
+      box.addEventListener('click', ev => { if (ev.target === box) close(); });
+      addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
+    }
+    back = btn;
+    title.textContent = 'Aftermovie · ' + btn.dataset.name;
+    box.setAttribute('aria-label', title.textContent);
+    link.hidden = !btn.dataset.src; if (btn.dataset.src) { link.href = btn.dataset.src; link.textContent = /youtu\.?be/.test(btn.dataset.src) ? t('Voir sur YouTube', 'See it on YouTube') : t('Voir sur Instagram', 'See it on Instagram'); }
+    vid.src = btn.dataset.video;
+    box.hidden = false; document.body.style.overflow = 'hidden';
+    vid.play().catch(() => {});
+    box.querySelector('.lb-close').focus();
+  };
+  document.addEventListener('click', ev => { const b = ev.target.closest('button.aftermovie'); if (b) open(b); });
+})();
 
 // Propositions de fonds : ?fond=0…5 dans l'adresse, mémorisé ; ?fond=off retire le sélecteur
 (function () {

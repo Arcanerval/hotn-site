@@ -858,3 +858,14 @@ html[data-fond="5"] body::before{background:linear-gradient(rgba(170,70,255,.11)
 .fond-pick button:hover{border-color:var(--yellow)}
 .fond-pick button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
 .fond-pick .x{border:0;min-width:24px;color:var(--mute)}
+button.aftermovie{width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit;text-align:left}
+/* Lecteur d'aftermovie plein écran */
+.vbox{position:fixed;inset:0;z-index:100;background:rgba(8,7,14,.97);display:grid;place-items:center;padding:56px 16px 20px}
+.vbox[hidden]{display:none}
+.vbox figure{display:grid;gap:12px;justify-items:center;max-width:100%}
+.vbox video{display:block;max-width:min(100%,1100px);max-height:calc(100svh - 140px);width:auto;height:auto;background:#000;outline:1.5px solid var(--line)}
+.vbox figcaption{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mute)}
+.vbox figcaption b{color:var(--ink);font-weight:700}
+.vbox figcaption a{color:var(--yellow);font-weight:700}
+.vbox .lb-close{position:absolute;top:14px;right:14px;background:none;border:1.5px solid var(--line);color:var(--ink);width:44px;height:44px;font:400 30px/1 var(--body);cursor:pointer}
+.vbox .lb-close:hover{border-color:var(--yellow);color:var(--yellow)}
