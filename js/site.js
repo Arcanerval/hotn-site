@@ -354,22 +354,3 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   };
   document.addEventListener('click', ev => { const b = ev.target.closest('button.aftermovie'); if (b) open(b); });
 })();
-
-// Propositions de fonds : ?fond=0…5 dans l'adresse, mémorisé ; ?fond=off retire le sélecteur
-(function () {
-  const t = HOTN.t, K = 'hotn-fond', q = new URLSearchParams(location.search).get('fond');
-  if (q === 'off') localStorage.removeItem(K); else if (q != null && /^[0-5]$/.test(q)) localStorage.setItem(K, q);
-  const cur = localStorage.getItem(K);
-  if (cur == null) return;
-  const names = [t('Actuel', 'Current'), t('Grille', 'Grid'), t('Trame', 'Halftone'), t('Éclairs', 'Bolts'), t('Faisceaux', 'Beams'), t('Formes + grille', 'Shapes + grid')];
-  const set = v => { document.documentElement.dataset.fond = v; localStorage.setItem(K, v); pick.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); pick.querySelector('span').textContent = t('Fond', 'Background') + ' · ' + names[v]; };
-  const pick = document.createElement('div');
-  pick.className = 'fond-pick'; pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', t('Choix du fond', 'Background choice'));
-  pick.innerHTML = `<span>${t('Fond', 'Background')}</span>` + names.map((n, i) => `<button type="button" data-v="${i}" title="${n}">${i || '0'}</button>`).join('') + `<button type="button" class="x" aria-label="${t('Fermer le sélecteur', 'Close the picker')}">×</button>`;
-  pick.addEventListener('click', ev => {
-    const b = ev.target.closest('button'); if (!b) return;
-    if (b.classList.contains('x')) { localStorage.removeItem(K); delete document.documentElement.dataset.fond; pick.remove(); return; }
-    set(b.dataset.v);
-  });
-  document.body.append(pick); set(cur);
-})();
