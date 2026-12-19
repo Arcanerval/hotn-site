@@ -27,16 +27,10 @@
 <section id="vous" class="tight">
   <div class="wrap">
     <div class="sec-head reveal"><div><h2>You</h2><p class="lead" style="margin-top:14px">Our pride, our HEROES, it's you!</p></div></div>
-    <div class="album" id="album"></div>
-    <p class="album-more reveal"><button class="btn ghost cut" id="albumMore" type="button">See all photos</button></p>
+    <div class="carousel" id="carousel"></div>
+    <p class="album-more"><a class="btn ghost cut" href="photos.html">See all photos</a></p>
   </div>
 </section>
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
-  <button class="lb-close" type="button" aria-label="Close">×</button>
-  <button class="lb-prev" type="button" aria-label="Previous photo">‹</button>
-  <img alt="">
-  <button class="lb-next" type="button" aria-label="Next photo">›</button>
-</div>
 
 <section id="valeurs" class="band">
   <div class="wrap">
@@ -101,20 +95,7 @@
 (() => {
   const D = HOTN, $ = s => document.querySelector(s);
   $('#intro').innerHTML = D.pillars.find(p => p.key === 'community').html;
-  // Album photo + visionneuse
-  const FIRST = 12, album = $('#album'), more = $('#albumMore'), lb = $('#lightbox'), lbImg = lb.querySelector('img');
-  album.innerHTML = D.album.map((f, i) => `<button type="button" class="shot${i >= FIRST ? ' extra' : ''}" data-i="${i}"><img src="../assets/album/${f}" alt="Heroes of the Night party photo ${i + 1}" loading="lazy"></button>`).join('');
-  if (D.album.length <= FIRST) more.parentElement.remove();
-  more.addEventListener('click', () => { album.classList.add('all'); more.parentElement.remove(); });
-  let cur = 0;
-  const show = i => { cur = (i + D.album.length) % D.album.length; lbImg.src = '../assets/album/' + D.album[cur]; };
-  album.addEventListener('click', ev => { const b = ev.target.closest('.shot'); if (!b) return; show(+b.dataset.i); lb.hidden = false; document.body.style.overflow = 'hidden'; });
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
-  lb.querySelector('.lb-close').onclick = close;
-  lb.querySelector('.lb-prev').onclick = () => show(cur - 1);
-  lb.querySelector('.lb-next').onclick = () => show(cur + 1);
-  lb.addEventListener('click', ev => { if (ev.target === lb) close(); });
-  addEventListener('keydown', ev => { if (lb.hidden) return; if (ev.key === 'Escape') close(); if (ev.key === 'ArrowLeft') show(cur - 1); if (ev.key === 'ArrowRight') show(cur + 1); });
+  D.mountCarousel($('#carousel'));
 })();
 </script>
 </body>

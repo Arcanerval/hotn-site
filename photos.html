@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><!-- aperçu équipe : à retirer au lancement -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos · Heroes of the Night</title>
+<meta name="description" content="Toutes les photos des soirées Heroes of the Night.">
+<link rel="icon" href="assets/logo-sm.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="alternate" hreflang="en" href="en/photos.html">
+</head>
+<body data-page="communaute">
+<main id="main">
+<header class="page-head" style="--c:var(--magenta)">
+  <div class="wrap">
+    <p class="label crumbs"><a href="index.html">Accueil</a> / <a href="communaute.html">Communauté</a> / Photos</p>
+    <h1>Vous</h1>
+    <p class="lead">Notre fierté, nos HEROES, c'est vous !</p>
+  </div>
+</header>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="album" id="album"></div>
+    <p class="album-more"><a class="btn ghost cut" href="communaute.html">Retour à la communauté</a></p>
+  </div>
+</section>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
+<script>HOTN.mountAlbum(document.getElementById('album'));</script>
+</body>
+</html>

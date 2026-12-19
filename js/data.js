@@ -22,7 +22,8 @@ window.HOTN = {
         { name: "ORGAN'", live: true }, { name: "SKEPTX" }
       ],
       ticketsUrl: "#billetterie", // À REMPLACER par le vrai lien de billetterie
-      poster: "assets/affiche-kodz.webp"
+      poster: "assets/affiche-kodz.webp",
+      aftermovie: ""
     }
   ],
 
@@ -47,34 +48,35 @@ window.HOTN = {
 
   about: "Nous sommes une agence évènementielle dont l'objet principal est l'organisation de soirées à thème avec de la musique électronique.",
 
+  // aftermovie : lien Instagram ou YouTube de l'aftermovie. Rempli, l'affiche devient cliquable (vide = affiche simple).
   themes: [
-    { slug: "pyjamas", img: "assets/soirees/pyjamas.webp", links: { "2025-03-21": "https://shotgun.live/fr/events/heroes-of-the-pyjamas", "2025-12-06": "https://shotgun.live/fr/events/heroes-of-the-pyjamas-invites-d-frek" }, name: "Pyjamas", ambiance: "Pyjama Party", music: ["Hardcore / Frenchcore", "Hardstyle / Uptempo"], dresscode: "Pyjama, robe de chambre, kigurumi, lingerie", dates: ["2025-03-21", "2025-12-06"], color: "violet" },
-    { slug: "angels-demons", img: "assets/soirees/angels-demons.webp", links: {  }, name: "Angels & Demons", ambiance: "Paradis VS Enfer", music: ["House", "Hard Music"], dresscode: "Ange, prêtre, moine, nonne, démon, sataniste", dates: ["2024-11-29"], color: "yellow" },
-    { slug: "crazy-christmas", img: "assets/soirees/crazy-christmas.webp", links: {  }, name: "Crazy Christmas", ambiance: "Noël", music: ["House / Techno / Bass Music", "Hard Music"], dresscode: "Père / Mère Noël, rouge, vert, hiver", dates: ["2024-12-20"], color: "blue" },
-    { slug: "flashback", img: "assets/soirees/flashback.webp", links: { "2025-09-27": "https://shotgun.live/fr/events/heroes-of-the-flashback" }, name: "Flashback", ambiance: "Années 80 / 90 / 2000", music: ["House", "Peak Time Techno"], dresscode: "Mode des années 80 / 90 / 2000, artistes célèbres", dates: ["2025-09-27"], color: "magenta" },
-    { slug: "fluo-rave", img: "assets/soirees/fluo-rave.webp", links: {  }, name: "Fluo Rave", ambiance: "Rave", music: ["Techno", "Hard Techno"], dresscode: "Fluo, ravewear, techno", dates: ["2025-01-18"], color: "yellow" },
-    { slug: "peace", img: "assets/soirees/peace.webp", links: { "2025-05-07": "https://shotgun.live/fr/events/heroes-of-the-peace-moom-club" }, name: "Peace", ambiance: "Peace & Love", music: ["House", "Tech House"], dresscode: "Hippies, Woodstock", dates: ["2025-05-07"], color: "blue" },
-    { slug: "jungle", img: "assets/soirees/jungle.webp", links: { "2025-05-19": "https://shotgun.live/fr/events/heroes-of-the-jungle" }, name: "Jungle", ambiance: "Aventure dans la jungle", music: ["Dubstep", "Drum & Bass"], dresscode: "Aventurier, archéologue, animal, Maya / Inca / Aztèque", dates: ["2025-05-19"], color: "violet" },
-    { slug: "masquerade", img: "assets/soirees/masquerade.webp", links: { "2025-10-17": "https://shotgun.live/fr/events/heroes-of-the-masquerade" }, name: "Masquerade", ambiance: "Bal masqué", music: ["Hardgroove / Techno", "Trance"], dresscode: "Masques, rouge / noir / doré", dates: ["2025-10-17"], color: "yellow" },
-    { slug: "love", img: "assets/soirees/love.webp", links: {  }, name: "Love", ambiance: "Saint-Valentin", music: ["Trance", "Psytrance"], dresscode: "Rouge, Cupidon, lingerie, cœurs", dates: ["2025-02-14"], color: "magenta" },
-    { slug: "underground", img: "assets/soirees/underground.webp", links: { "2025-11-15": "https://shotgun.live/fr/events/heroes-of-the-underground" }, name: "Underground", ambiance: "Métro abandonné", music: ["Tekno / Hardtek", "Uptempo"], dresscode: "Ravewear, techwear, techno, agent de métro", dates: ["2025-11-15"], color: "blue" },
-    { slug: "pirates", img: "assets/soirees/pirates.webp", links: { "2026-01-10": "https://shotgun.live/fr/events/heroes-of-the-pirates" }, name: "Pirates", ambiance: "Pirates", music: ["Drum & Bass", "Neurofunk"], dresscode: "Pirates, corsaires, sirène, habitant des Caraïbes", dates: ["2026-01-10"], color: "violet" },
-    { slug: "usa", img: "assets/soirees/usa.webp", links: { "2025-05-24": "https://shotgun.live/fr/events/heroes-of-the-kaywest" }, name: "USA", ambiance: "Soirée américaine", music: ["Techno / Hard Techno", "Hard Music"], dresscode: "Star américaine, basketteur, cow-boy, gangster, rappeur", dates: ["2025-05-24"], color: "blue" }
+    { slug: "pyjamas", img: "assets/soirees/pyjamas.webp", aftermovie: "", links: { "2025-03-21": "https://shotgun.live/fr/events/heroes-of-the-pyjamas", "2025-12-06": "https://shotgun.live/fr/events/heroes-of-the-pyjamas-invites-d-frek" }, name: "Pyjamas", ambiance: "Pyjama Party", music: ["Hardcore / Frenchcore", "Hardstyle / Uptempo"], dresscode: "Pyjama, robe de chambre, kigurumi, lingerie", dates: ["2025-03-21", "2025-12-06"], color: "violet" },
+    { slug: "angels-demons", img: "assets/soirees/angels-demons.webp", aftermovie: "", links: {  }, name: "Angels & Demons", ambiance: "Paradis VS Enfer", music: ["House", "Hard Music"], dresscode: "Ange, prêtre, moine, nonne, démon, sataniste", dates: ["2024-11-29"], color: "yellow" },
+    { slug: "crazy-christmas", img: "assets/soirees/crazy-christmas.webp", aftermovie: "", links: {  }, name: "Crazy Christmas", ambiance: "Noël", music: ["House / Techno / Bass Music", "Hard Music"], dresscode: "Père / Mère Noël, rouge, vert, hiver", dates: ["2024-12-20"], color: "blue" },
+    { slug: "flashback", img: "assets/soirees/flashback.webp", aftermovie: "", links: { "2025-09-27": "https://shotgun.live/fr/events/heroes-of-the-flashback" }, name: "Flashback", ambiance: "Années 80 / 90 / 2000", music: ["House", "Peak Time Techno"], dresscode: "Mode des années 80 / 90 / 2000, artistes célèbres", dates: ["2025-09-27"], color: "magenta" },
+    { slug: "fluo-rave", img: "assets/soirees/fluo-rave.webp", aftermovie: "", links: {  }, name: "Fluo Rave", ambiance: "Rave", music: ["Techno", "Hard Techno"], dresscode: "Fluo, ravewear, techno", dates: ["2025-01-18"], color: "yellow" },
+    { slug: "peace", img: "assets/soirees/peace.webp", aftermovie: "", links: { "2025-05-07": "https://shotgun.live/fr/events/heroes-of-the-peace-moom-club" }, name: "Peace", ambiance: "Peace & Love", music: ["House", "Tech House"], dresscode: "Hippies, Woodstock", dates: ["2025-05-07"], color: "blue" },
+    { slug: "jungle", img: "assets/soirees/jungle.webp", aftermovie: "", links: { "2025-05-19": "https://shotgun.live/fr/events/heroes-of-the-jungle" }, name: "Jungle", ambiance: "Aventure dans la jungle", music: ["Dubstep", "Drum & Bass"], dresscode: "Aventurier, archéologue, animal, Maya / Inca / Aztèque", dates: ["2025-05-19"], color: "violet" },
+    { slug: "masquerade", img: "assets/soirees/masquerade.webp", aftermovie: "", links: { "2025-10-17": "https://shotgun.live/fr/events/heroes-of-the-masquerade" }, name: "Masquerade", ambiance: "Bal masqué", music: ["Hardgroove / Techno", "Trance"], dresscode: "Masques, rouge / noir / doré", dates: ["2025-10-17"], color: "yellow" },
+    { slug: "love", img: "assets/soirees/love.webp", aftermovie: "", links: {  }, name: "Love", ambiance: "Saint-Valentin", music: ["Trance", "Psytrance"], dresscode: "Rouge, Cupidon, lingerie, cœurs", dates: ["2025-02-14"], color: "magenta" },
+    { slug: "underground", img: "assets/soirees/underground.webp", aftermovie: "", links: { "2025-11-15": "https://shotgun.live/fr/events/heroes-of-the-underground" }, name: "Underground", ambiance: "Métro abandonné", music: ["Tekno / Hardtek", "Uptempo"], dresscode: "Ravewear, techwear, techno, agent de métro", dates: ["2025-11-15"], color: "blue" },
+    { slug: "pirates", img: "assets/soirees/pirates.webp", aftermovie: "", links: { "2026-01-10": "https://shotgun.live/fr/events/heroes-of-the-pirates" }, name: "Pirates", ambiance: "Pirates", music: ["Drum & Bass", "Neurofunk"], dresscode: "Pirates, corsaires, sirène, habitant des Caraïbes", dates: ["2026-01-10"], color: "violet" },
+    { slug: "usa", img: "assets/soirees/usa.webp", aftermovie: "", links: { "2025-05-24": "https://shotgun.live/fr/events/heroes-of-the-kaywest" }, name: "USA", ambiance: "Soirée américaine", music: ["Techno / Hard Techno", "Hard Music"], dresscode: "Star américaine, basketteur, cow-boy, gangster, rappeur", dates: ["2025-05-24"], color: "blue" }
   ],
 
   // Concepts à part, chacun avec sa page (edition.html?e=slug)
   editions: [
     { slug: "pool-party", logo: "assets/soirees/ed-pool-party.webp", name: "Heroes of the Pool Party", year: "2022", tagline: "Notre fameuse Pool Party !", color: "blue",
-      parts: [{ img: "assets/soirees/part-pool-party.webp", links: {  }, name: "Pool Party", ambiance: "Pool Party", music: ["Hardstyle"], dresscode: "Maillot de bain, bouée, déguisement été", dates: ["2022-08-28"] }] },
+      parts: [{ img: "assets/soirees/part-pool-party.webp", aftermovie: "", links: {  }, name: "Pool Party", ambiance: "Pool Party", music: ["Hardstyle"], dresscode: "Maillot de bain, bouée, déguisement été", dates: ["2022-08-28"] }] },
     { slug: "nawak", logo: "assets/soirees/ed-nawak.webp", name: "NAWAK!", tagline: "Les soirées où règnent la folie !", color: "yellow",
       parts: [
-        { img: "assets/soirees/part-nawak-1.webp", links: { "2025-02-21": "https://shotgun.live/fr/events/nawak" }, name: "NAWAK!", ambiance: "Internet (memes, références)", music: ["Techno / Hard Techno / Acidcore"], dresscode: "Personnalité d'internet, mélanges de déguisements", dates: ["2025-02-21"] },
-        { img: "assets/soirees/part-nawak-2.webp", links: { "2025-04-11": "https://shotgun.live/fr/events/nawak-vol-2-invite-ntbr-al-sinatra" }, name: "NAWAK 2!", ambiance: "Fête foraine", music: ["Techno / Hard Techno / Hardtek / Tekno"], dresscode: "Fête foraine, cirque, carnaval", dates: ["2025-04-11"] }
+        { img: "assets/soirees/part-nawak-1.webp", aftermovie: "", links: { "2025-02-21": "https://shotgun.live/fr/events/nawak" }, name: "NAWAK!", ambiance: "Internet (memes, références)", music: ["Techno / Hard Techno / Acidcore"], dresscode: "Personnalité d'internet, mélanges de déguisements", dates: ["2025-02-21"] },
+        { img: "assets/soirees/part-nawak-2.webp", aftermovie: "", links: { "2025-04-11": "https://shotgun.live/fr/events/nawak-vol-2-invite-ntbr-al-sinatra" }, name: "NAWAK 2!", ambiance: "Fête foraine", music: ["Techno / Hard Techno / Hardtek / Tekno"], dresscode: "Fête foraine, cirque, carnaval", dates: ["2025-04-11"] }
       ] },
     { slug: "walking-dieze", logo: "assets/soirees/ed-walking-dieze.webp", name: "The Walking Dièze", year: "2025", tagline: "Notre festival horrifique !", color: "violet",
-      parts: [{ img: "assets/soirees/part-walking-dieze.webp", links: { "2025-06-06": "https://shotgun.live/fr/events/the-walking-dieze" }, name: "The Walking Dièze", ambiance: "Manoir hanté, cimetière de zombies", music: ["Techno / Hard Techno / Tekno", "Hardcore / Uptempo"], dresscode: "Halloween, zombie, horreur", dates: ["2025-06-06"] }] },
+      parts: [{ img: "assets/soirees/part-walking-dieze.webp", aftermovie: "", links: { "2025-06-06": "https://shotgun.live/fr/events/the-walking-dieze" }, name: "The Walking Dièze", ambiance: "Manoir hanté, cimetière de zombies", music: ["Techno / Hard Techno / Tekno", "Hardcore / Uptempo"], dresscode: "Halloween, zombie, horreur", dates: ["2025-06-06"] }] },
     { slug: "copacabana", logo: "assets/soirees/ed-copacabana.webp", name: "Les Soirées Sauvages : Copacabana", year: "2025", tagline: "Notre Beach Party écologique !", color: "magenta",
-      parts: [{ img: "assets/soirees/part-copacabana.webp", links: { "2025-08-07": "https://shotgun.live/fr/events/les-soirees-sauvage-edition-copacabana" }, name: "Copacabana", ambiance: "Plage brésilienne", music: ["House / Techno"], dresscode: "Maillot de bain, tenue brésilienne", dates: ["2025-08-07"] }] }
+      parts: [{ img: "assets/soirees/part-copacabana.webp", aftermovie: "", links: { "2025-08-07": "https://shotgun.live/fr/events/les-soirees-sauvage-edition-copacabana" }, name: "Copacabana", ambiance: "Plage brésilienne", music: ["House / Techno"], dresscode: "Maillot de bain, tenue brésilienne", dates: ["2025-08-07"] }] }
   ],
 
   // Roster Heroes Agency. bio / styles / presskit / media vides = à compléter.

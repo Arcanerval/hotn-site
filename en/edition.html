@@ -67,7 +67,7 @@
       : `<span class="date-chip">${D.fmtDate(d).replace(/\./g, '/')}</span>`).join('');
     $('#sheets').innerHTML = `<img class="ed-logo reveal" src="${ed.logo}" alt="">` + ed.parts.map(p => `
       <article class="tcard wide cut reveal" style="--c:${C[ed.color]}">
-        <div class="ph"><img src="${p.img}" alt="${esc(p.name)} poster" loading="lazy"></div>
+        <div class="ph">${D.poster(`<img src="${p.img}" alt="${esc(p.name)} poster" loading="lazy">`, p.aftermovie, p.name)}</div>
         <div class="body">
           <h3>${esc(p.name)}</h3>
           <dl><dt>Atmosphere</dt><dd>${esc(p.ambiance)}</dd><dt>Music</dt><dd>${p.music.map(esc).join('<br>')}</dd>

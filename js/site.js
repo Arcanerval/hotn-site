@@ -243,3 +243,75 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   D.observe = () => $$('.reveal:not(.in)').forEach(el => io.observe(el));
   document.addEventListener('DOMContentLoaded', D.observe);
 })();
+
+// Album photo : carrousel (Communauté), grille complète (photos.html) et visionneuse partagée
+(function () {
+  const D = window.HOTN, t = D.t, R = D.EN ? '../' : '';
+  const src = f => R + 'assets/album/' + f;
+  const alt = i => t('Photo de soirée Heroes of the Night ', 'Heroes of the Night party photo ') + (i + 1);
+  let lb, img, cur = 0;
+  const show = i => { cur = (i + D.album.length) % D.album.length; img.src = src(D.album[cur]); img.alt = alt(cur); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  const open = i => {
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.className = 'lightbox'; lb.hidden = true;
+      lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo');
+      lb.innerHTML = `<button class="lb-close" type="button" aria-label="${t('Fermer', 'Close')}">×</button>
+        <button class="lb-prev" type="button" aria-label="${t('Photo précédente', 'Previous photo')}">‹</button><img alt="">
+        <button class="lb-next" type="button" aria-label="${t('Photo suivante', 'Next photo')}">›</button>`;
+      document.body.append(lb);
+      img = lb.querySelector('img');
+      lb.querySelector('.lb-close').onclick = close;
+      lb.querySelector('.lb-prev').onclick = () => show(cur - 1);
+      lb.querySelector('.lb-next').onclick = () => show(cur + 1);
+      lb.addEventListener('click', ev => { if (ev.target === lb) close(); });
+      addEventListener('keydown', ev => { if (lb.hidden) return; if (ev.key === 'Escape') close(); if (ev.key === 'ArrowLeft') show(cur - 1); if (ev.key === 'ArrowRight') show(cur + 1); });
+    }
+    show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus();
+  };
+  const shots = (list, cls) => list.map((f, i) => `<button type="button" class="${cls}" data-i="${i}"><img src="${src(f)}" alt="${alt(i)}" loading="lazy"></button>`).join('');
+  const bind = root => root.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
+
+  // Carrousel horizontal : les premières photos, flèches + glisser au doigt / à la molette
+  D.mountCarousel = (root, n = 16) => {
+    root.innerHTML = `<div class="car-track" tabindex="0" aria-label="${t('Photos de soirées, faire défiler', 'Party photos, scroll')}">${shots(D.album.slice(0, n), 'car-shot')}</div>
+      <button class="car-btn prev" type="button" aria-label="${t('Photos précédentes', 'Previous photos')}">‹</button>
+      <button class="car-btn next" type="button" aria-label="${t('Photos suivantes', 'Next photos')}">›</button>`;
+    const track = root.querySelector('.car-track'), prev = root.querySelector('.prev'), next = root.querySelector('.next');
+    const step = dir => track.scrollBy({ left: dir * track.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    prev.onclick = () => step(-1); next.onclick = () => step(1);
+    const sync = () => { prev.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8; };
+    track.addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    bind(track);
+  };
+  // Grille de toutes les photos
+  D.mountAlbum = root => { root.innerHTML = shots(D.album, 'shot'); bind(root); };
+})();
+
+// Affiche cliquable : avec un lien d'aftermovie (Instagram ou YouTube), l'affiche l'ouvre dans un nouvel onglet
+HOTN.poster = (imgHtml, url, name) => {
+  if (!url) return imgHtml;
+  const t = HOTN.t, where = /instagram\.com/.test(url) ? 'Instagram' : /youtu\.?be/.test(url) ? 'YouTube' : '';
+  const label = t(`Voir l'aftermovie de ${name}`, `Watch the ${name} aftermovie`) + (where ? ` (${where})` : '');
+  return `<a class="aftermovie" href="${url}" target="_blank" rel="noopener" aria-label="${HOTN.esc(label)}">${imgHtml}<span class="am-tag" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>Aftermovie</span></a>`;
+};
+
+// Propositions de fonds : ?fond=0…5 dans l'adresse, mémorisé ; ?fond=off retire le sélecteur
+(function () {
+  const t = HOTN.t, K = 'hotn-fond', q = new URLSearchParams(location.search).get('fond');
+  if (q === 'off') localStorage.removeItem(K); else if (q != null && /^[0-5]$/.test(q)) localStorage.setItem(K, q);
+  const cur = localStorage.getItem(K);
+  if (cur == null) return;
+  const names = [t('Actuel', 'Current'), t('Grille', 'Grid'), t('Trame', 'Halftone'), t('Éclairs', 'Bolts'), t('Faisceaux', 'Beams'), t('Formes + grille', 'Shapes + grid')];
+  const set = v => { document.documentElement.dataset.fond = v; localStorage.setItem(K, v); pick.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); pick.querySelector('span').textContent = t('Fond', 'Background') + ' · ' + names[v]; };
+  const pick = document.createElement('div');
+  pick.className = 'fond-pick'; pick.setAttribute('role', 'group'); pick.setAttribute('aria-label', t('Choix du fond', 'Background choice'));
+  pick.innerHTML = `<span>${t('Fond', 'Background')}</span>` + names.map((n, i) => `<button type="button" data-v="${i}" title="${n}">${i || '0'}</button>`).join('') + `<button type="button" class="x" aria-label="${t('Fermer le sélecteur', 'Close the picker')}">×</button>`;
+  pick.addEventListener('click', ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.classList.contains('x')) { localStorage.removeItem(K); delete document.documentElement.dataset.fond; pick.remove(); return; }
+    set(b.dataset.v);
+  });
+  document.body.append(pick); set(cur);
+})();

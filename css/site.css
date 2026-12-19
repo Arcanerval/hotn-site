@@ -810,3 +810,47 @@ h2 .glow-b,h2 .glow-v,h2 .glow-y,h2 .glow-m{color:inherit}
 .steps li{grid-template-columns:28px 1fr}
 .steps li::before{content:counter(s) ".";font:700 15px/1.5 var(--body);color:var(--mute)}
 .tcard .k{letter-spacing:.02em;text-transform:none;font:600 12px/1 var(--body)}
+
+/* ===== Carrousel photos (Communauté) + page Photos (2026-12-19) ===== */
+.carousel{position:relative}
+.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,24vw,320px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;outline-offset:6px}
+.car-shot{display:block;padding:0;border:0;background:var(--night-2);cursor:zoom-in;scroll-snap-align:start;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.car-shot img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:opacity .2s}
+.car-shot:hover img{opacity:.85}
+.car-btn{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);width:48px;height:48px;display:grid;place-items:center;background:rgba(8,7,14,.88);border:1.5px solid var(--line);color:var(--ink);font:400 30px/1 var(--body);cursor:pointer;z-index:2;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.car-btn:hover{border-color:var(--yellow);color:var(--yellow)}
+.car-btn:disabled{opacity:0;pointer-events:none}
+.car-btn.prev{left:-14px}.car-btn.next{right:-14px}
+@media (max-width:760px){
+  .car-track{grid-auto-columns:62vw;gap:8px}
+  .car-btn{display:none}
+}
+
+/* Affiche avec aftermovie (2026-12-19) */
+.aftermovie{display:block;position:relative;color:inherit;text-decoration:none}
+.aftermovie img{transition:filter .25s}
+.aftermovie:hover img,.aftermovie:focus-visible img{filter:brightness(.75)}
+.am-tag{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--night);font:800 11px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:7px 10px 7px 8px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+
+/* ===== Propositions de fonds (2026-12-19) =====
+   Choix par ?fond=1…5 dans l'adresse (mémorisé d'une page à l'autre), ?fond=0 = fond actuel.
+   Une fois le fond choisi par l'équipe, on le fixe ici et on retire le sélecteur. */
+html[data-fond] body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+html[data-fond]:not([data-fond="0"]):not([data-fond="5"]) .floats{display:none}
+/* 1 · Grille néon : quadrillage fin violet, plus dense en haut et en bas de page */
+html[data-fond="1"] body::before{background:linear-gradient(rgba(170,70,255,.2) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(170,70,255,.2) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(rgba(40,140,255,.32) 1px,transparent 1px) 0 0/256px 256px,linear-gradient(90deg,rgba(40,140,255,.32) 1px,transparent 1px) 0 0/256px 256px;-webkit-mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 900px,rgba(0,0,0,.35) calc(100% - 700px),#000 100%);mask-image:linear-gradient(180deg,#000 0,rgba(0,0,0,.35) 900px,rgba(0,0,0,.35) calc(100% - 700px),#000 100%)}
+/* 2 · Trame d'affiche : points bleus et magenta en dégradé de trame, comme une sérigraphie */
+html[data-fond="2"] body::before{background:radial-gradient(circle,rgba(40,140,255,.75) 1.5px,transparent 2px) 0 0/18px 18px,radial-gradient(circle,rgba(245,70,185,.6) 1.5px,transparent 2px) 9px 9px/18px 18px;-webkit-mask-image:linear-gradient(115deg,#000 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.15) 58%,#000 100%);mask-image:linear-gradient(115deg,#000 0%,rgba(0,0,0,.15) 38%,rgba(0,0,0,.15) 58%,#000 100%);-webkit-mask-size:100% 1400px;mask-size:100% 1400px}
+/* 3 · Éclairs : l'éclair du logo en motif, inclinés, en filigrane jaune et violet */
+html[data-fond="3"] body::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cpath d='M58 20 30 74h22l-14 46 44-60H58l16-40z' fill='none' stroke='%23FFD628' stroke-opacity='.17' stroke-width='2' transform='rotate(14 60 70)'/%3E%3Cpath d='M168 120l-24 46h19l-12 40 38-52h-23l14-34z' fill='%23AA46FF' fill-opacity='.1' transform='rotate(-10 165 165)'/%3E%3C/svg%3E") 0 0/220px 220px}
+/* 4 · Faisceaux : fines diagonales nettes aux couleurs HOTN, comme des lasers figés */
+html[data-fond="4"] body::before{background:repeating-linear-gradient(-32deg,transparent 0 180px,rgba(170,70,255,.3) 180px 182px,transparent 182px 330px,rgba(40,140,255,.3) 330px 332px,transparent 331px 470px,rgba(255,214,40,.22) 470px 472px,transparent 472px 620px);-webkit-mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.25) 40%,rgba(0,0,0,.25) 60%,#000);mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.25) 40%,rgba(0,0,0,.25) 60%,#000)}
+/* 5 · Formes + grille : les formes flottantes actuelles posées sur une grille discrète */
+html[data-fond="5"] body::before{background:linear-gradient(rgba(170,70,255,.11) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(170,70,255,.11) 1px,transparent 1px) 0 0/64px 64px}
+/* sélecteur (visible seulement quand on compare) */
+.fond-pick{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(8,7,14,.94);border:1.5px solid var(--yellow);font:700 12px/1 var(--ui);color:var(--ink);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.fond-pick span{margin-right:4px}
+.fond-pick button{min-width:34px;height:32px;padding:0 8px;background:none;border:1.5px solid var(--line);color:var(--ink);font:inherit;cursor:pointer}
+.fond-pick button:hover{border-color:var(--yellow)}
+.fond-pick button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--night)}
+.fond-pick .x{border:0;min-width:24px;color:var(--mute)}
