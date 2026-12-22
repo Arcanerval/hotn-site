@@ -10,160 +10,116 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261222">
-<script src="js/data.js?v=20261222"></script>
-<script src="js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="css/site.css?v=20261226">
+<link rel="stylesheet" href="css/vitrine.css?v=20261226">
+<script src="js/data.js?v=20261226"></script>
+<script src="js/site.js?v=20261226"></script>
+<script src="js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="preload" as="image" href="assets/logo-hd.webp">
 </head>
-<body data-page="accueil">
-
+<body data-page="accueil" class="px">
 <main id="main">
-<header class="hero v1">  <div class="wrap">
-    <div class="hero-brand">
-      <h1 class="sr-only">Heroes of the Night : les soirées dont vous êtes le hero</h1>
-      <div class="stage">
-        <div class="logo3d" id="logo3d">
-          <img src="assets/logo-hd.webp" width="924" height="924" alt="Logo Heroes of the Night : un super-héros masqué avec un éclair jaune">
-          <div class="refl" aria-hidden="true"><img src="assets/logo-hd.webp" alt=""></div>
-        </div>
-      </div>
-      <img class="slogan" src="assets/slogan.webp" width="1436" height="83" alt="Les soirées dont vous êtes le hero">
-    </div>
-    <aside class="next cut" aria-label="Prochaine soirée">
-      <div>
-        <div class="top"><span class="label">Prochaine soirée</span><span class="label" id="hours"></span></div>
-        <div class="date" id="date"></div>
-        <div class="where" id="where"></div>
-      </div>
-      <div class="count" id="count" aria-live="off"></div>
-      <a class="btn cut" id="tix" href="agenda.html">Billets</a>
-    </aside>
-<script>
-(() => {
-  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
-  // Panneau prochaine soirée
-  const e = D.next();
-  if (e) {
-    $('#date').textContent = e.dateLabel;
-    $('#hours').textContent = e.hours;
-    $('#where').textContent = `${e.title} · ${e.venue}, ${e.city}`;
-    $('#tix').href = e.ticketsUrl;
-  } else {
-    $('#date').textContent = 'Bientôt';
-    $('#where').textContent = 'Dates à consulter dans notre Agenda';
-    $('#tix').textContent = 'Agenda';
-  }
-  D.mountCountdown($('#count'), e);
-})();
-</script>
+
+<header class="px-hero">
+  <div class="blades" id="blades" aria-hidden="true"></div>
+  <div class="px-brand">
+    <h1 class="sr-only">Heroes of the Night : les soirées dont vous êtes le hero</h1>
+    <div class="px-logo" id="logo3d"><img src="assets/logo-hd.webp" width="924" height="924" alt="Logo Heroes of the Night : un super-héros masqué avec un éclair jaune"></div>
+    <img class="px-slogan" src="assets/slogan.webp" width="1436" height="83" alt="Les soirées dont vous êtes le hero">
   </div>
+  <aside class="px-next" aria-label="Prochaine soirée">
+    <div class="wrap">
+      <p class="t">Prochaine soirée</p>
+      <p class="d" id="date"></p>
+      <p class="w" id="where"></p>
+      <div class="count" id="count" aria-live="off"></div>
+      <a class="btn cut c-yellow" id="tix" href="agenda.html">Billets</a>
+    </div>
+  </aside>
+<script>HOTN.homeTop();</script>
 </header>
 
-<section id="prochaine">
-  <div class="wrap lineup" id="lineupBlock"></div>
-</section>
-<script>
-(() => {
-  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
-  // Affiche + line-up. Sans date à venir, le bloc montre la dernière soirée passée.
-  const e = D.next();
-  const cols = [C.blue, C.violet, C.yellow, C.magenta];
-  const shown = e || D.upcoming.filter(x => Date.parse(x.end) <= Date.now()).sort((a, b) => Date.parse(b.start) - Date.parse(a.start))[0];
-  if (shown) {
-    $('#lineupBlock').innerHTML = `
-      <div class="affiche cut">${D.poster(`<img src="${shown.poster}" alt="Affiche : ${esc(shown.title)}, ${esc(shown.dateLabel)}">`, shown, shown.title)}</div>
-      <div class="reveal">
-        <p class="label">${e ? 'Line-up' : `Dernière soirée · ${esc(shown.dateLabel)}`}</p>
-        <h2 style="margin:14px 0 30px">${esc(shown.title.split(' × ')[0])} × <span class="glow-b">${esc(shown.venue)}</span></h2>
-        <ul class="names">${shown.lineup.map((a, i) => `<li style="--c:${cols[i % 4]}"><span class="n">${esc(a.name)}</span>${a.live ? '<span class="tag-live">Live</span>' : ''}</li>`).join('')}</ul>
-        <div class="meta"><img src="assets/kodz.webp" alt="${esc(shown.venue)}"><span class="label">${esc(shown.venue)} · ${esc(shown.city)} · ${esc(shown.hours)}</span></div>
-      </div>`;
-  } else {
-    $('#prochaine').remove();
-  }
-})();
-</script>
-
-<section class="tight">
-  <div class="wrap">
-    <div id="pillars"></div>
-<script>
-(() => {
-  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
-  // Piliers : textes originaux complets
-  $('#pillars').innerHTML = D.pillarOrder.map(k => D.pillars.find(p => p.key === k)).map((p, i) =>
-    `<article class="feature reveal${i % 2 ? ' flip' : ''}" style="--c:${C[p.color]}">
-      <div class="ph"><img src="${p.photo}" alt="${esc(p.alt)}" loading="lazy"></div>
-      <div class="txt"><p class="label" style="color:${C[p.color]}">${p.short}</p><h2>${p.title}</h2>${p.html}</div>
-    </article>`).join('');
-})();
-</script>
+<section class="px-themes" id="themes" aria-labelledby="themes-h">
+  <div class="wrap px-intro">
+    <h2 id="themes-h"></h2>
+    <div class="px-cols" id="themesTxt"></div>
   </div>
-</section>
-
-<section class="tight" id="formats">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>Nos types <span class="glow-b">d'évènements</span></h2></div>
-    <div class="formats reveal" id="formatsGrid"></div>
-<script>
-(() => {
-  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
-  const cols = [C.blue, C.violet, C.yellow, C.magenta];
-  // NOS TYPES D'EVENEMENTS (textes originaux)
-  $('#formatsGrid').innerHTML = D.formats.map((f, i) =>
-    `<article class="format cut" style="--c:${cols[i]}"><h3>${f.name}</h3><ul>${f.items.map(x => `<li>${x}</li>`).join('')}</ul>
-     <p class="note">${f.note}</p><a class="btn ghost cut" href="${f.href}">${f.cta}</a></article>`).join('');
-})();
-</script>
-  </div>
-</section>
-
-<section class="tight" id="agence">
-  <div class="wrap">
-    <div class="agency-teaser cut reveal">
-      <div class="logo"><img src="assets/logo-agency.png" alt="Heroes Agency" width="1698" height="811" loading="lazy"></div>
-      <div>
-        <p class="label">Booking · Management · Studio créatif</p>
-        <p class="lead">Heroes Agency est une agence de bookings et de management d’artistes. Notre rôle est d’accompagner les artistes à obtenir des bookings dans différents évènements et de les aider à développer leur stratégie de communication (rider, presskit, logo, contenu vidéo et photo…).</p>
-        <p>Nous accompagnons principalement des DJ, mais aussi d’autres talents du monde de la nuit : photographes, performers, vidéastes…</p>
-        <div class="actions"><a class="btn cut" href="agence.html">Découvrir l'agence</a><a class="btn ghost cut" href="agence.html#booking">Booker un artiste</a></div>
+  <div class="stage-c" id="stage">
+    <div class="wrap">
+      <div class="st-txt" aria-live="polite">
+        <p class="pre">Heroes of the</p>
+        <h3 id="stName"></h3>
+        <dl id="stInfo"></dl>
+        <p class="st-act" id="stAct"></p>
       </div>
+      <div class="st-pics">
+        <div class="st-clip" id="stClip"></div>
+        <div class="st-poster" id="stPoster"></div>
+      </div>
+    </div>
+    <div class="rail" id="rail" role="group" aria-label="Choisir un thème"></div>
+  </div>
+</section>
+
+<section class="px-last" id="prochaine">
+  <div class="wrap">
+    <div class="head"><h2 id="lastT"></h2><p id="lastM"></p></div>
+    <div class="board">
+      <ul class="lu" id="lu"></ul>
+      <div class="screen cut" id="screen" aria-hidden="true"></div>
+      <div class="aff" id="aff"></div>
     </div>
   </div>
 </section>
 
-<section class="tight" id="communaute">
+<section class="px-music duo" id="musique" style="--c:var(--blue)">
+  <div class="shot" id="musicPic"></div>
+  <div class="txt" id="musicTxt"></div>
+</section>
+
+<section class="px-types" id="formats">
+  <div class="wrap"><h2>Nos types d'évènements</h2></div>
+  <div class="stack" id="stack"></div>
+</section>
+
+<section class="px-vous" id="vous">
+  <div class="wrap px-intro">
+    <h2 id="valT"></h2>
+    <div class="px-cols" id="valTxt"></div>
+  </div>
+  <div class="heroes" id="heroes"></div>
+  <div class="wrap vous-foot"><p>Notre fierté, nos HEROES, c'est vous !</p><a class="btn ghost cut c-yellow" href="photos.html">Voir toutes les photos</a></div>
+</section>
+
+<section class="px-pick" id="agence">
+  <div class="pk-big" id="artBig"></div>
+  <div class="pk-info">
+    <img class="pk-logo" src="assets/logo-agency.png" alt="Heroes Agency" width="1698" height="811" loading="lazy">
+      <p class="lead">Heroes Agency est une agence de bookings et de management d’artistes. Notre rôle est d’accompagner les artistes à obtenir des bookings dans différents évènements et de les aider à développer leur stratégie de communication (rider, presskit, logo, contenu vidéo et photo…).</p>
+      <p>Nous accompagnons principalement des DJ, mais aussi d’autres talents du monde de la nuit : photographes, performers, vidéastes…</p>
+    <div class="pk-grid" id="artGrid" role="group" aria-label="Choisir un artiste"></div>
+    <div class="actions"><a class="btn cut c-violet" href="agence.html">Découvrir l'agence</a><a class="btn ghost cut c-violet" href="agence.html#booking">Booker un artiste</a></div>
+  </div>
+</section>
+
+<section class="px-com" id="communaute">
+  <div class="wrap px-intro"><h2 id="comT"></h2><div class="px-cols" id="comTxt"></div></div>
+  <div class="wall" id="wall"></div>
+</section>
+
+<section class="px-end" id="newsletter">
   <div class="wrap">
-    <div class="join cut reveal">
-      <div>
-        <h2>Fidélité, cadeaux, goodies, <span class="glow-y">concours</span>, réductions...</h2>
-      </div>
-      <form data-newsletter novalidate>
-        <label class="label" for="email" style="width:100%">Newsletter · votre e-mail</label>
-        <input id="email" type="email" placeholder="hero@exemple.fr" autocomplete="email" required>
-        <button class="btn cut" type="submit">M'inscrire</button>
-        <p class="msg" aria-live="polite"></p>
-      </form>
-    </div>
+    <h2>Fidélité, cadeaux, goodies, concours, réductions...</h2>
+    <form data-newsletter novalidate>
+      <label for="email">Newsletter · votre e-mail</label>
+      <div><input id="email" type="email" placeholder="hero@exemple.fr" autocomplete="email" required><button class="btn cut c-night" type="submit">M'inscrire</button></div>
+      <p class="msg" aria-live="polite"></p>
+    </form>
   </div>
 </section>
 </main>
-
+<script>HOTN.home();</script>
 <script>HOTN.mount();</script>
-<script>
-(() => {
-  const $ = s => document.querySelector(s);
-  // Logo 3D : suit le pointeur
-  const logo = $('#logo3d'), hero = $('.hero');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    hero.addEventListener('pointermove', ev => {
-      const r = hero.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
-      logo.style.transform = `rotateY(${x * 22}deg) rotateX(${-y * 14}deg) translateZ(20px)`;
-    });
-    hero.addEventListener('pointerleave', () => { logo.style.transform = ''; });
-  }
-})();
-</script>
 </body>
 </html>

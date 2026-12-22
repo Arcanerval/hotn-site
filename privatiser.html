@@ -10,58 +10,74 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261222">
-<script src="js/data.js?v=20261222"></script>
-<script src="js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="css/site.css?v=20261226">
+<link rel="stylesheet" href="css/vitrine.css?v=20261226">
+<script src="js/data.js?v=20261226"></script>
+<script src="js/site.js?v=20261226"></script>
+<script src="js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="en" href="en/privatiser.html">
 </head>
-<body data-page="privatiser">
+<body data-page="privatiser" class="px">
 <main id="main">
-<header class="page-head" style="--c:var(--magenta)">
+<header class="page-head" data-c="magenta">
   <div class="wrap">
     <p class="label crumbs"><a href="index.html">Accueil</a> / Privatiser</p>
     <h1>Privates</h1>
     <p class="lead">Évènements à thème : décoration, objets gonflables, animations, déguisements, performers…</p>
-    <p style="margin-top:30px"><a class="btn cut" href="#devis">Pour réaliser un devis</a></p>
+    <p class="go"><a class="btn cut c-magenta" href="#devis">Pour réaliser un devis</a></p>
   </div>
 </header>
+<script>HOTN.headBlades('privatiser');</script>
 
 <section>
   <div class="wrap">
-    <div class="priv-intro reveal">
+    <div class="big-intro">
       <h2>Votre évènement, à votre façon</h2>
+      <div class="px-cols">
       <p>Mariage, EVJF, anniversaire, week-end d'intégration ou séminaire : chaque évènement privé est différent, alors on part du vôtre. Vos invités, votre lieu, votre ambiance.</p>
       <p>On vous propose un thème de notre liste ou on en imagine un rien que pour vous, avec la musique qui colle à votre public. DJ, décoration, animations, performers : on prend ce dont vous avez besoin, rien de plus.</p>
       <p>Donnez-nous la date, le lieu et le nombre de personnes : on revient vers vous avec un devis.</p>
+      </div>
     </div>
-    <ul class="privlist reveal" id="privates"></ul>
+  </div>
+</section>
+
+<section class="tight" style="padding:0">
+    <ul class="rows" id="privates"></ul>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
   const types = D.formats.find(f => f.name === 'PRIVATES').items, cols = [C.magenta, C.violet, C.blue, C.yellow];
   $('#privates').innerHTML = types.map((t, i) =>
-    `<li style="--c:${cols[i]}"><span class="n">${esc(t)}</span><a class="btn ghost cut sm" href="#devis" data-type="${esc(t)}">Demander un devis</a></li>`).join('');
+    `<li style="--c:${cols[i]}"><div class="wrap"><span class="n">${esc(t)}</span><a class="btn cut c-night" href="#devis" data-type="${esc(t)}">Demander un devis</a></div></li>`).join('');
+})();
+</script>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="big-intro">
+      <h2>Un thème de notre liste, ou un thème rien qu'à vous</h2>
+      <div class="px-cols"><p>Piochées dans tous nos thèmes · Thèmes uniques ou répétables · Styles de musiques variés</p>
+      <p style="margin-top:24px"><a class="btn ghost cut c-violet" href="soirees.html">Liste des thèmes</a></p></div>
+    </div>
+    <div class="strip" id="strip"></div>
+<script>
+(() => {
+  const D = HOTN, esc = D.esc;
+  document.getElementById('strip').innerHTML = D.themes.map(t => `<a href="soirees.html#${t.slug}"><img ${D.mini(t.img)} alt="Heroes of the ${esc(t.name)}" width="720" height="900" loading="lazy"></a>`).join('');
 })();
 </script>
   </div>
 </section>
 
-<section class="band tight">
-  <div class="wrap">
-    <div class="callout cut reveal" style="--edge:var(--violet)">
-      <div style="flex:1 1 360px"><h3>Un thème de notre liste, ou un thème rien qu'à vous</h3><p style="margin-top:8px;color:#CFCBE3">Piochées dans tous nos thèmes · Thèmes uniques ou répétables · Styles de musiques variés</p></div>
-      <a class="btn ghost cut" href="soirees.html">Liste des thèmes</a>
-    </div>
-  </div>
-</section>
-
-<section id="devis">
+<section id="devis" class="band" style="--c:var(--magenta)">
   <div class="wrap split">
-    <div class="reveal">
+    <div >
       <h2 style="margin-bottom:22px">Devis</h2>
       <p class="lead">Le formulaire prépare un e-mail complet vers <a id="mail" href="#"></a>. Vous n'avez plus qu'à l'envoyer.</p>
     </div>
-    <form class="form panel cut reveal" data-mailto="Devis soirée privée" novalidate>
+    <form class="form panel cut" data-mailto="Devis soirée privée" novalidate>
       <div class="field"><label for="d-type">Type d'évènement <i>*</i></label><select id="d-type" name="subject" required></select></div>
       <div class="field"><label for="d-date">Date souhaitée</label><input id="d-date" type="date"></div>
       <div class="field"><label for="d-city">Ville <i>*</i></label><input id="d-city" required></div>

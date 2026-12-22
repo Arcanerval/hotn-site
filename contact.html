@@ -10,29 +10,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261222">
-<script src="js/data.js?v=20261222"></script>
-<script src="js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="css/site.css?v=20261226">
+<link rel="stylesheet" href="css/vitrine.css?v=20261226">
+<script src="js/data.js?v=20261226"></script>
+<script src="js/site.js?v=20261226"></script>
+<script src="js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="en" href="en/contact.html">
 </head>
-<body data-page="contact">
+<body data-page="contact" class="px">
 <main id="main">
-<header class="page-head" style="--c:var(--violet)">
+<header class="page-head" data-c="blue">
   <div class="wrap">
     <p class="label crumbs"><a href="index.html">Accueil</a> / Contact</p>
     <h1>Nous contacter</h1>
     <p class="lead">Contactez nous pour tout ce qui concerne nos évènements ou services, pour un partenariat, si vous êtes DJ ou que vous souhaitez que nous organisions un évènement privé ou public pour vous ou avec vous. Nous ferons de notre mieux pour vous répondre dans les plus brefs délais.</p>
   </div>
 </header>
+<script>HOTN.headBlades('contact');</script>
 
-<section>
+<section style="--c:var(--blue)">
   <div class="wrap split">
-    <div class="reveal">
-      <dl style="display:grid;gap:30px">
-        <div><dt class="label">E-mail</dt><dd style="margin-top:8px"><a class="glow-y" style="font:700 clamp(18px,2vw,24px)/1.2 var(--display);text-decoration:none" id="mail" href="#"></a><script>(() => { const a = document.getElementById('mail'); a.textContent = HOTN.contact; a.href = 'mailto:' + HOTN.contact; })();</script></dd></div>
-        <div><dt class="label">Siège social</dt><dd style="margin-top:8px;color:#CFCBE3">LEGALPLACE / HEROES OF THE NIGHT<br>60 rue François Ier (pas de courrier)<br>75008 Paris</dd></div>
-        <div><dt class="label">Boîte aux lettres</dt><dd style="margin-top:8px;color:#CFCBE3">NICHOLAS PRADES / HEROES OF THE NIGHT<br>167 rue de Montréal (seulement pour courrier)<br>34000 Montpellier</dd></div>
-        <div><dt class="label">Réseaux</dt><dd class="soc lab" id="socials" style="margin-top:12px"></dd>
+    <div>
+      <dl class="coord">
+        <div><dt>E-mail</dt><dd><a id="mail" href="#"></a><script>(() => { const a = document.getElementById('mail'); a.textContent = HOTN.contact; a.href = 'mailto:' + HOTN.contact; })();</script></dd></div>
+        <div><dt>Siège social</dt><dd>LEGALPLACE / HEROES OF THE NIGHT<br>60 rue François Ier (pas de courrier)<br>75008 Paris</dd></div>
+        <div><dt>Boîte aux lettres</dt><dd>NICHOLAS PRADES / HEROES OF THE NIGHT<br>167 rue de Montréal (seulement pour courrier)<br>34000 Montpellier</dd></div>
+        <div><dt>Réseaux</dt><dd class="soc lab" id="socials"></dd>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
@@ -41,7 +44,7 @@
 </script></div>
       </dl>
     </div>
-    <form class="form panel cut reveal" data-mailto="Contact" novalidate>
+    <form class="form panel cut" data-mailto="Contact" novalidate>
       <div class="field"><label for="m-name">Nom <i>*</i></label><input id="m-name" required autocomplete="name"></div>
       <div class="field"><label for="m-email">Email <i>*</i></label><input id="m-email" type="email" required autocomplete="email"></div>
       <div class="field"><label for="m-phone">Numéro de téléphone</label><input id="m-phone" type="tel" autocomplete="tel"></div>
@@ -56,31 +59,29 @@
   </div>
 </section>
 
-<section class="band" id="apropos">
-  <div class="wrap">
-    <div class="sec-head reveal"><h2>À propos</h2></div>
-    <article class="feature reveal" style="--c:var(--blue)">
-      <div class="ph"><img src="assets/apropos/naissance.webp" alt="Une des premières soirées Heroes of the Night" loading="lazy"></div>
-      <div class="txt"><h2>La naissance de l'idée</h2>
-        <p>Le concept a commencé à germer lors des premières sorties en boîte de nuit du fondateur en 2012-2013, devenant le sujet de ses premières études. Il a pris vie en 2017 avec l'organisation de petites soirées informelles en extérieur rassemblant entre 20 et 60 personnes à chaque édition. Ambiance conviviale, musique entraînante et parties de beer pong étaient au rendez-vous. Après quelques éditions (Heroes of the Night, Heroes of the Lake, Heroes of the Beach), la crise du covid a mis un frein au projet initial, mais a également suscité le désir de créer quelque chose de plus officiel, menant ainsi à la création de l'association en novembre 2021.</p>
-        <p>Le plan visant à transformer l'association en entreprise subit un retard considérable en raison du retour aux études du co-fondateur. À l'été 2024, l'entreprise voit le jour et le projet est officiellement lancé à la rentrée de la même année.</p>
-      </div>
-    </article>
-    <article class="feature flip reveal" style="--c:var(--yellow)">
-      <div class="ph"><img src="assets/apropos/influences.webp" alt="Scène principale d'un grand festival EDM" loading="lazy"></div>
-      <div class="txt"><h2>Les influences</h2>
-        <p>En parcourant les festivals, que ce soit en physique (Electrobeach, Insane, Inox Park, Family Piknik, I Love Techno, We Are, Positiv, Delta, Summer...) ou en streaming (Tomorrowland, EDC, Ultra, Mysteryland, Defqon 1, Creamfields...) et en écumant les boîtes de nuit du sud de la France, l'idée se dessine autour des gens déguisés et de musique électronique.</p>
-        <p>Vient ensuite l'impact des films américains mettant en scène des soirées déjantées, des fraternités étudiantes et des nuits de folie, contribuant ainsi à l'ambiance recherchée lors des événements.</p>
-        <p>Le reste est créé à partir de souvenirs et de diverses références, jusqu'à la découverte d'Elrow, un important organisateur de soirées à thème espagnol, qui a clairement indiqué la voie à suivre.</p>
-      </div>
-    </article>
+<section class="tight" id="apropos">
+  <div class="wrap"><div class="sec-head" style="margin:0"><h2>À propos</h2></div></div>
+</section>
+<section class="duo" style="--c:var(--blue)">
+  <div class="shot"><img src="assets/apropos/naissance.webp" width="1000" height="667" alt="Une des premières soirées Heroes of the Night" loading="lazy"></div>
+  <div class="txt"><h2>La naissance de l'idée</h2>
+    <p>Le concept a commencé à germer lors des premières sorties en boîte de nuit du fondateur en 2012-2013, devenant le sujet de ses premières études. Il a pris vie en 2017 avec l'organisation de petites soirées informelles en extérieur rassemblant entre 20 et 60 personnes à chaque édition. Ambiance conviviale, musique entraînante et parties de beer pong étaient au rendez-vous. Après quelques éditions (Heroes of the Night, Heroes of the Lake, Heroes of the Beach), la crise du covid a mis un frein au projet initial, mais a également suscité le désir de créer quelque chose de plus officiel, menant ainsi à la création de l'association en novembre 2021.</p>
+    <p>Le plan visant à transformer l'association en entreprise subit un retard considérable en raison du retour aux études du co-fondateur. À l'été 2024, l'entreprise voit le jour et le projet est officiellement lancé à la rentrée de la même année.</p>
+  </div>
+</section>
+<section class="duo flip" style="--c:var(--yellow)">
+  <div class="shot"><img src="assets/apropos/influences.webp" width="767" height="767" alt="Scène principale d'un grand festival EDM" loading="lazy"></div>
+  <div class="txt"><h2>Les influences</h2>
+    <p>En parcourant les festivals, que ce soit en physique (Electrobeach, Insane, Inox Park, Family Piknik, I Love Techno, We Are, Positiv, Delta, Summer...) ou en streaming (Tomorrowland, EDC, Ultra, Mysteryland, Defqon 1, Creamfields...) et en écumant les boîtes de nuit du sud de la France, l'idée se dessine autour des gens déguisés et de musique électronique.</p>
+    <p>Vient ensuite l'impact des films américains mettant en scène des soirées déjantées, des fraternités étudiantes et des nuits de folie, contribuant ainsi à l'ambiance recherchée lors des événements.</p>
+    <p>Le reste est créé à partir de souvenirs et de diverses références, jusqu'à la découverte d'Elrow, un important organisateur de soirées à thème espagnol, qui a clairement indiqué la voie à suivre.</p>
   </div>
 </section>
 
 <section class="tight">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px"><h2>Notre équipe</h2></div>
-    <div class="team reveal" id="team"></div>
+    <div class="sec-head"><h2>Notre équipe</h2></div>
+    <div class="team" id="team"></div>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;

@@ -9,48 +9,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261222">
-<script src="js/data.js?v=20261222"></script>
-<script src="js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="css/site.css?v=20261226">
+<link rel="stylesheet" href="css/vitrine.css?v=20261226">
+<script src="js/data.js?v=20261226"></script>
+<script src="js/site.js?v=20261226"></script>
+<script src="js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="en" href="en/artiste.html">
 </head>
-<body data-page="agence">
+<body data-page="agence" class="px">
 <main id="main">
-<header class="page-head" id="head">
-  <div class="wrap">
-    <p class="label crumbs"><a href="index.html">Accueil</a> / <a href="agence.html">Agence</a> / <span id="crumb"></span></p>
-    <div class="artist-hero" id="hero" style="margin-top:28px"></div>
+<header class="duo a-hero" id="head"></header>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
   // L'artiste demandé (?a=slug), partagé avec les blocs suivants
   const all = D.all = [...D.residents, ...(D.talents || [])];
   const r = D.artist = all.find(x => x.slug === new URLSearchParams(location.search).get('a'));
+  const crumbs = x => `<p class="crumbs"><a href="index.html">Accueil</a> / <a href="agence.html">Agence</a> / ${x}</p>`;
   if (!r) {
-    $('#crumb').textContent = 'Introuvable';
-    $('#hero').innerHTML = `<div><h1>Artiste introuvable</h1><p class="lead">Ce lien ne correspond à aucun artiste. <a class="textlink" href="agence.html">Voir tout le roster</a></p></div>`;
+    const h = $('#head'); h.className = 'page-head';
+    h.innerHTML = `<div class="wrap">${crumbs('Introuvable')}<h1>Artiste introuvable</h1><p class="lead">Ce lien ne correspond à aucun artiste. <a class="textlink" href="agence.html">Voir tout le roster</a></p></div>`;
+    D.headBlades('agence');
     return;
   }
   const parent = r.group ? all.find(x => x.slug === r.group) : null;
   document.title = `${r.name} · Heroes Agency`;
   $('#head').style.setProperty('--c', C[r.color]);
-  $('#crumb').innerHTML = (parent ? `<a href="artiste.html?a=${parent.slug}">${esc(parent.name)}</a> / ` : '') + esc(r.name);
-  $('#hero').style.setProperty('--c', C[r.color]);
-  $('#hero').innerHTML = `
-    <div class="artist-photo cut"><img src="${r.photo}" alt="${esc(r.name)}" style="object-position:${r.pos || '50% 20%'}"></div>
-    <div><span class="tag">Heroes Agency</span><h1 style="margin:22px 0 10px;max-width:none">${esc(r.name)}</h1>
-      <p class="label" style="color:var(--c)">${esc(r.role)}</p>
-      ${r.bio ? `<p class="lead" style="margin-top:20px">${esc(r.bio)}</p>` : ''}
-      ${(r.styles || []).length ? `<div class="chips big" style="margin-top:22px">${r.styles.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
-      <p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn cut" href="#booking">Booker ${esc(r.name)}</a>${r.presskit ? `<a class="btn ghost cut" href="${esc(r.presskit)}" target="_blank" rel="noopener">Presskit ↗</a>` : ''}<a class="btn ghost cut" href="mailto:${D.contact}">${D.contact}</a></p></div>`;
+  $('#head').innerHTML = `
+    <div class="shot"><img src="${r.photo}" alt="${esc(r.name)}" data-f="${r.visage || '50,25'}"></div>
+    <div class="txt">${crumbs((parent ? `<a href="artiste.html?a=${parent.slug}">${esc(parent.name)}</a> / ` : '') + esc(r.name))}
+      <h1>${esc(r.name)}</h1>
+      <div class="tags">${[r.role, ...(r.styles || [])].map(x => `<b>${esc(x)}</b>`).join('')}</div>
+      ${r.bio ? `<p class="bio">${esc(r.bio)}</p>` : ''}
+      <p class="go"><a class="btn cut c-night" href="#booking">Booker ${esc(r.name)}</a>${r.presskit ? `<a class="btn ghost cut c-night" href="${esc(r.presskit)}" target="_blank" rel="noopener">Presskit</a>` : ''}<a class="btn ghost cut c-night" href="mailto:${D.contact}">${D.contact}</a></p></div>`;
+  D.aim($('#head')); D.fit($('#head h1'));
 })();
 </script>
-  </div>
-</header>
 
 <section class="tight" id="mediaSec" hidden>
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:34px"><h2>Photos &amp; vidéos</h2></div>
+    <div class="sec-head"><h2>Photos &amp; vidéos</h2></div>
     <div class="media" id="media"></div>
   </div>
 </section>
@@ -75,12 +73,12 @@
 
 <section id="booking">
   <div class="wrap split">
-    <div class="reveal">
+    <div >
       
-      <h2 style="margin:14px 0 22px" id="bookTitle"></h2>
+      <h2 style="margin-bottom:22px" id="bookTitle"></h2>
       <p class="lead">Le formulaire prépare un e-mail complet vers <a id="mail" href="#"></a>. Vous n'avez plus qu'à l'envoyer.</p>
     </div>
-    <form class="form panel cut reveal" data-mailto="Booking DJ" novalidate>
+    <form class="form panel cut" data-mailto="Booking DJ" novalidate>
       <div class="field"><label for="b-artist">Artiste</label><input id="b-artist" name="subject" readonly></div>
       <div class="field"><label for="b-date">Date de l'évènement <i>*</i></label><input id="b-date" type="date" required></div>
       <div class="field"><label for="b-city">Ville et lieu <i>*</i></label><input id="b-city" required></div>
@@ -100,13 +98,13 @@
   if (!r) { $('#booking').remove(); return; }
   $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
   $('#bookTitle').textContent = `Booker ${r.name}`;
-  $('#b-artist').value = r.name;
+  $('#b-artist').value = r.name; $('#booking').style.setProperty('--c', D.colors[r.color]);
 })();
 </script>
 
 <section class="tight band" id="groupSec" hidden>
   <div class="wrap">
-    <div class="sec-head" style="margin-bottom:34px"><h2 id="groupTitle"></h2></div>
+    <div class="sec-head"><h2 id="groupTitle"></h2></div>
     <div class="djs" id="group"></div>
   </div>
 </section>
@@ -115,7 +113,7 @@
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
   const r = D.artist, all = D.all, M = all.filter(x => x.group);
   const card = D.card = o => `<article class="dj cut" style="--c:${C[o.color]}">
-      <a class="pic" href="artiste.html?a=${o.slug}"><img src="${o.photo}" alt="${esc(o.name)}" loading="lazy" style="object-position:${o.pos || '50% 20%'}"></a>
+      <a class="pic" href="artiste.html?a=${o.slug}"><img src="${o.photo}" alt="${esc(o.name)}" loading="lazy" data-f="${o.visage || '50,25'}"></a>
       <div class="info"><h3>${esc(o.name)}</h3><span class="role">${esc(o.role)}</span><a class="btn ghost cut sm" href="artiste.html?a=${o.slug}">Voir la fiche</a></div>
     </article>`;
   if (!r) return;
@@ -126,19 +124,20 @@
   if (group.length) {
     $('#groupSec').hidden = false;
     $('#groupTitle').textContent = kids.length ? 'Les membres' : parent.name;
-    $('#group').innerHTML = group.map(card).join('');
+    $('#group').innerHTML = group.map(card).join(''); D.aim($('#group'));
   }
 })();
 </script>
 
 <section class="tight band">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px"><h2>Le roster</h2><a class="textlink" href="agence.html">Heroes Agency</a></div>
+    <div class="sec-head"><h2>Le roster</h2><a class="textlink" href="agence.html">Heroes Agency</a></div>
     <div class="djs" id="others"></div>
 <script>
 (() => {
   const D = HOTN;
   document.getElementById('others').innerHTML = D.residents.filter(x => x !== D.artist && !(D.group || []).includes(x)).map(D.card).join('');
+  D.aim(document.getElementById('others'));
 })();
 </script>
   </div>

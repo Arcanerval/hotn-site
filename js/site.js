@@ -120,7 +120,7 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
     { t: 'Heroes Records', k: t('Agence', 'Agency'), sub: t('Lives, sets et future maison de disques', 'Lives, sets and our future record label'), href: 'agence.html#records' },
     ...(D.talents || []).map(x => ({ t: x.name, k: x.role, href: x.slug ? 'artiste.html?a=' + x.slug : 'agence.html#organisateurs' })),
     { t: t('Demander un devis', 'Request a quote'), k: t('Privatiser', 'Privates'), href: 'privatiser.html#devis' },
-    { t: 'Newsletter', k: t('Communauté', 'Community'), href: 'index.html#communaute' },
+    { t: 'Newsletter', k: t('Communauté', 'Community'), href: 'index.html#newsletter' },
     ...D.themes.map(x => ({ t: 'Heroes of the ' + x.name, k: t('Thème', 'Theme'), sub: x.ambiance + ' · ' + x.dresscode, extra: x.music.join(' '), href: 'soirees.html#' + x.slug })),
     ...D.editions.map(e => ({ t: e.name, k: 'Special Edition', sub: e.tagline, extra: e.parts.map(p => p.name + ' ' + p.ambiance + ' ' + p.music.join(' ')).join(' '), href: 'edition.html?e=' + e.slug })),
     ...D.residents.map(r => ({ t: r.name, k: t('Artiste', 'Artist'), sub: r.role, extra: (r.styles || []).join(' '), href: 'artiste.html?a=' + r.slug })),

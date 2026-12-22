@@ -9,15 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261222">
-<script src="../js/data.js?v=20261222"></script>
-<script src="../js/data.en.js?v=20261222"></script>
-<script src="../js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="../css/site.css?v=20261226">
+<link rel="stylesheet" href="../css/vitrine.css?v=20261226">
+<script src="../js/data.js?v=20261226"></script>
+<script src="../js/data.en.js?v=20261226"></script>
+<script src="../js/site.js?v=20261226"></script>
+<script src="../js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="fr" href="../edition.html">
 </head>
-<body data-page="soirees">
+<body data-page="soirees" class="px">
 <main id="main">
-<header class="page-head" id="head">
+<header class="page-head ed" id="head" style="--c:var(--violet)">
   <div class="wrap">
     <p class="label crumbs"><a href="index.html">Home</a> / <a href="soirees.html">Parties</a> / <span id="crumb"></span></p>
     <h1 id="title"></h1>
@@ -38,6 +40,8 @@
   $('#crumb').textContent = ed.name;
   $('#title').textContent = ed.name;
   $('#tagline').textContent = ed.tagline;
+  $('#head').insertAdjacentHTML('beforeend', `<div class="ed-blade"><img src="${ed.logo}" alt=""${D.dim(ed.logo)}></div>`);
+  D.fit($('#title'));
 })();
 </script>
 
@@ -52,9 +56,8 @@
   const chips = (dates, links = {}) => dates.map(d => links[d]
     ? `<a class="date-chip" href="${links[d]}" target="_blank" rel="noopener">${D.fmtDate(d).replace(/\./g, '/')}</a>`
     : `<span class="date-chip">${D.fmtDate(d).replace(/\./g, '/')}</span>`).join('');
-  const z = D.size(ed.logo);
-  $('#sheets').innerHTML = `<img class="ed-logo reveal" src="${ed.logo}" alt=""${D.dim(ed.logo)}${z ? ` style="--w:${z[0]}px;--r:${z[0] / z[1]}"` : ''}>` + ed.parts.map(p => `
-    <article class="tcard wide cut reveal" style="--c:${C[ed.color]}">
+  $('#sheets').innerHTML = ed.parts.map(p => `
+    <article class="tcard wide cut" style="--c:${C[ed.color]}">
       <div class="ph">${D.poster(`<img src="${p.img}" alt="${esc(p.name)} poster" loading="lazy">`, p, p.name)}</div>
       <div class="body">
         <h3>${esc(p.name)}</h3>
@@ -67,8 +70,8 @@
 
 <section class="tight band">
   <div class="wrap">
-    <div class="sec-head reveal" style="margin-bottom:34px"><h2>Special Editions</h2></div>
-    <div class="editions reveal" id="others"></div>
+    <div class="sec-head"><h2>Special Editions</h2></div>
+    <div class="editions" id="others"></div>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
@@ -80,11 +83,12 @@
   </div>
 </section>
 
-<section class="tight">
+<section class="cta" style="--c:var(--magenta)">
   <div class="wrap">
-    <div class="callout cut reveal">
-      <div style="flex:1 1 360px"><h3>Privates</h3><p style="margin-top:8px;color:#CFCBE3">Weddings / Hen Parties · Birthdays / Private Parties · Student integration weekends · Seminars</p></div>
-      <a class="btn cut" id="quote" href="privatiser.html">Get a quote</a>
+    <div><h2>Privates</h2><p>Weddings / Hen Parties · Birthdays / Private Parties · Student integration weekends · Seminars</p></div>
+    <a class="btn cut c-night" id="quote" href="privatiser.html">Get a quote</a>
+  </div>
+</section>
 <script>
 (() => {
   const D = HOTN, $ = s => document.querySelector(s);
@@ -92,9 +96,6 @@
   if (ed) $('#quote').href = 'privatiser.html?concept=' + encodeURIComponent(ed.name);
 })();
 </script>
-    </div>
-  </div>
-</section>
 </main>
 
 <script>HOTN.mount();</script>

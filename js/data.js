@@ -4,6 +4,26 @@ window.HOTN = {
   photos: "communaute.html#vous",
   // Album photo (page Communauté). Pour ajouter une photo : la déposer dans assets/album/ et ajouter son nom à la liste.
   album: ["hotn-01.webp", "hotn-02.webp", "hotn-03.webp", "hotn-04.webp", "hotn-05.webp", "hotn-06.webp", "hotn-07.webp", "hotn-08.webp", "hotn-09.webp", "hotn-10.webp", "hotn-11.webp", "hotn-12.webp", "hotn-13.webp", "hotn-14.webp", "hotn-15.webp", "hotn-16.webp", "hotn-17.webp", "hotn-18.webp", "hotn-19.webp", "hotn-20.webp", "hotn-21.webp", "hotn-22.webp", "hotn-23.webp", "hotn-24.webp", "hotn-25.webp", "hotn-26.webp", "hotn-27.webp", "hotn-28.webp", "hotn-29.webp", "hotn-30.webp", "hotn-31.webp", "hotn-32.webp", "hotn-33.webp", "hotn-34.webp", "hotn-35.webp", "hotn-36.webp", "hotn-37.webp", "hotn-38.webp", "hotn-39.webp", "hotn-40.webp", "hotn-41.webp", "hotn-42.webp", "hotn-43.webp", "hotn-44.webp", "hotn-45.webp", "hotn-46.webp", "hotn-47.webp", "hotn-48.webp", "hotn-49.webp", "hotn-50.webp"],
+  // ===== PHOTOS DU SITE : tirées au hasard à chaque visite, sans doublon dans une page ni reprise de la visite d'avant =====
+  // Pour ne plus voir une photo à un endroit, enlever son numéro de la liste (assets/album/hotn-XX.webp).
+  // Les photos prises en noir et blanc (19, 22, 35) ne sortent que dans la page Photos.
+  visuels: {
+    // Lames en haut de l'accueil et des autres pages
+    haut: ["04", "07", "08", "09", "12", "13", "14", "15", "16", "18", "21", "24", "25", "26", "28", "29", "30", "31", "32", "36", "39", "40", "42", "43", "44", "45", "46", "47", "48", "49", "50"],
+    // Accueil, Musique électronique : des DJ
+    musique: ["13", "14", "27", "31", "33", "41", "42", "45", "47", "48", "49"],
+    // Accueil, types d'évènements : Privates, puis Heroes Parties (la troisième carte est la vidéo de Copacabana)
+    privates: ["01", "04", "17", "20", "21", "34", "37", "38", "39", "46"],
+    parties: ["03", "07", "08", "14", "15", "16", "18", "24", "28", "36", "40", "43"],
+    // Accueil, rangée de 8 héros en grand
+    heros: ["01", "04", "08", "16", "18", "20", "21", "24", "25", "26", "29", "30", "31", "32", "39", "43", "44", "46", "48", "49", "50"],
+    // Accueil, mur de la communauté : 20 photos parmi toutes celles qui restent
+    mur: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "20", "21", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50"]
+    // Haut de la page Agence : 3 personnes de l'agence tirées au hasard (roster + autres talents), rien à régler ici
+  },
+  // Où se trouve le visage dans chaque photo, en % (gauche, haut) : le site cadre dessus tout seul
+  visage: { "01": [45, 14], "02": [33, 38], "03": [64, 43], "04": [27, 24], "05": [62, 30], "06": [57, 40], "07": [56, 40], "08": [54, 43], "09": [57, 43], "10": [52, 37], "11": [48, 42], "12": [50, 38], "13": [62, 32], "14": [66, 43], "15": [36, 30], "16": [48, 33], "17": [62, 38], "18": [55, 47], "19": [58, 42], "20": [78, 28], "21": [50, 33], "22": [58, 40], "23": [42, 38], "24": [46, 46], "25": [52, 32], "26": [48, 50], "27": [56, 46], "28": [52, 42], "29": [47, 30], "30": [50, 40], "31": [48, 35], "32": [47, 31], "33": [42, 27], "34": [38, 55], "35": [60, 40], "36": [52, 42], "37": [30, 32], "38": [50, 38], "39": [52, 34], "40": [60, 38], "41": [54, 40], "42": [45, 44], "43": [47, 42], "44": [45, 33], "45": [46, 50], "46": [62, 30], "47": [42, 37], "48": [42, 22], "49": [42, 24], "50": [48, 38] },
+
   socials: [
     { name: "Instagram", url: "https://www.instagram.com/hotnfr_/" },
     { name: "TikTok", url: "https://www.tiktok.com/@hotnfr" },
@@ -88,22 +108,22 @@ window.HOTN = {
   // group = membre d'un groupe, bookable en solo (sa fiche renvoie au groupe et inversement).
   // presskit = lien (URL) ; media = photos (chemin dans assets/) ou vidéos (lien YouTube / Vimeo, ou fichier .mp4).
   residents: [
-    { slug: "arka", name: "ARKA", photo: "assets/agence/arka.webp", role: "CEO & Directeur Artistique",
+    { slug: "arka", visage: [33, 28], name: "ARKA", photo: "assets/agence/arka.webp", role: "CEO & Directeur Artistique",
       bio: "En plus de son poste de CEO et Directeur Artistique, Arka fait découvrir son amour de la musique électronique aux autres en étant directement derrière les platines.",
       styles: ["Techno", "Drum and Bass", "Frenchcore", "EDM", "Hardstyle", "Deep House"], color: "blue" },
-    { slug: "umbria", name: "UMBRIA", photo: "assets/agence/umbria.webp", role: "DJ",
+    { slug: "umbria", visage: [36, 28], name: "UMBRIA", photo: "assets/agence/umbria.webp", role: "DJ",
       bio: "Ne vous y méprenez pas, Umbria n'a rien d'une petite fleur délicate. 160 BPM pour elle, c'est le minimum syndical.",
       styles: ["Hard Techno", "Hardcore", "Uptempo"], color: "magenta" },
-    { slug: "om31a", name: "OM3:1A", photo: "assets/agence/om31a.webp", pos: "50% 12%", role: "Groupe", bio: "", styles: [], color: "yellow" },
-    { slug: "dobber", group: "om31a", name: "DØBBER", photo: "assets/agence/dobber.webp", pos: "50% 25%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
-    { slug: "arkl", group: "om31a", name: "Λ-RKL", photo: "assets/agence/arkl.webp", pos: "50% 20%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
-    { slug: "valpares", group: "om31a", name: "VALPARES", photo: "assets/agence/valpares.webp", pos: "50% 15%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
-    { slug: "37-cartes", name: "37 CARTES", photo: "assets/agence/37cartes.webp", pos: "50% 8%", role: "DJ", bio: "", styles: [], color: "blue" }
+    { slug: "om31a", visage: [67, 22], name: "OM3:1A", photo: "assets/agence/om31a.webp", pos: "50% 12%", role: "Groupe", bio: "", styles: [], color: "yellow" },
+    { slug: "dobber", visage: [63, 30], group: "om31a", name: "DØBBER", photo: "assets/agence/dobber.webp", pos: "50% 25%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
+    { slug: "arkl", visage: [52, 30], group: "om31a", name: "Λ-RKL", photo: "assets/agence/arkl.webp", pos: "50% 20%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
+    { slug: "valpares", visage: [50, 27], group: "om31a", name: "VALPARES", photo: "assets/agence/valpares.webp", pos: "50% 15%", role: "DJ · OM3:1A", bio: "", styles: [], presskit: "", media: [], color: "yellow" },
+    { slug: "37-cartes", visage: [42, 24], name: "37 CARTES", photo: "assets/agence/37cartes.webp", pos: "50% 8%", role: "DJ", bio: "", styles: [], color: "blue" }
   ],
   // Autres talents proposés aux organisateurs (photographes, performers, vidéastes, stands…).
   // Chaque talent a sa page artiste.html?a=slug : mêmes champs que le roster (bio, styles, presskit, media).
   talents: [
-    { slug: "aiden", name: "AIDEN", role: "Photographe", photo: "assets/agence/aiden.webp", pos: "50% 10%", status: "Disponible", bio: "", styles: [], presskit: "", media: [], color: "yellow" }
+    { slug: "aiden", visage: [50, 17], name: "AIDEN", role: "Photographe", photo: "assets/agence/aiden.webp", pos: "50% 10%", status: "Disponible", bio: "", styles: [], presskit: "", media: [], color: "yellow" }
   ],
 
   // « NOS TYPES D'EVENEMENTS » : textes originaux

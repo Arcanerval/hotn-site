@@ -10,24 +10,27 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261222">
-<script src="../js/data.js?v=20261222"></script>
-<script src="../js/data.en.js?v=20261222"></script>
-<script src="../js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="../css/site.css?v=20261226">
+<link rel="stylesheet" href="../css/vitrine.css?v=20261226">
+<script src="../js/data.js?v=20261226"></script>
+<script src="../js/data.en.js?v=20261226"></script>
+<script src="../js/site.js?v=20261226"></script>
+<script src="../js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="fr" href="../photos.html">
 </head>
-<body data-page="communaute">
+<body data-page="communaute" class="px">
 <main id="main">
-<header class="page-head" style="--c:var(--magenta)">
+<header class="page-head" data-c="magenta">
   <div class="wrap">
     <p class="label crumbs"><a href="index.html">Home</a> / <a href="communaute.html">Community</a> / Photos</p>
     <h1>You</h1>
     <p class="lead">Our pride, our HEROES, it's you!</p>
   </div>
 </header>
+<script>HOTN.headBlades('photos');</script>
 
 <section class="tight">
-  <div class="wrap">
+  <div class="wide-w">
     <div class="album" id="album"></div>
     <script>HOTN.mountAlbum(document.getElementById('album'));</script>
     <p class="album-more"><a class="btn ghost cut" href="communaute.html">Back to the community</a></p>

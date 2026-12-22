@@ -10,29 +10,32 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261222">
-<script src="../js/data.js?v=20261222"></script>
-<script src="../js/data.en.js?v=20261222"></script>
-<script src="../js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="../css/site.css?v=20261226">
+<link rel="stylesheet" href="../css/vitrine.css?v=20261226">
+<script src="../js/data.js?v=20261226"></script>
+<script src="../js/data.en.js?v=20261226"></script>
+<script src="../js/site.js?v=20261226"></script>
+<script src="../js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="fr" href="../soirees.html">
 </head>
-<body data-page="soirees">
+<body data-page="soirees" class="px">
 <main id="main">
-<header class="page-head" style="--c:var(--violet)">
+<header class="page-head" data-c="violet">
   <div class="wrap">
     <p class="label crumbs"><a href="index.html">Home</a> / Parties</p>
     <h1>Heroes of the Night</h1>
     <p class="lead">Our atmosphere, our rules, our madness!</p>
   </div>
 </header>
+<script>HOTN.headBlades('soirees');</script>
 
 <section id="themes">
   <div class="wrap">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2>List of themes</h2>
       <div><button class="btn cut" id="draw">Draw a random theme</button><p class="draw-out" id="drawOut" aria-live="polite"></p></div>
     </div>
-    <div class="filters reveal" id="filters" role="group" aria-label="Filter by music style"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter by music style"></div>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
@@ -66,8 +69,8 @@
 
 <section class="band" id="editions">
   <div class="wrap">
-    <div class="sec-head reveal"><h2>Special Editions</h2></div>
-    <div class="editions reveal" id="editionsGrid"></div>
+    <div class="sec-head"><h2>Special Editions</h2></div>
+    <div class="editions" id="editionsGrid"></div>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
@@ -85,12 +88,10 @@
   </div>
 </section>
 
-<section class="tight">
+<section class="cta" style="--c:var(--magenta)">
   <div class="wrap">
-    <div class="callout cut reveal">
-      <div style="flex:1 1 360px"><h3>Privates</h3><p style="margin-top:8px;color:#CFCBE3">Weddings / Hen Parties · Birthdays / Private Parties · Student integration weekends · Seminars</p></div>
-      <a class="btn cut" href="privatiser.html#devis">Get a quote</a>
-    </div>
+    <div><h2>Privates</h2><p>Weddings / Hen Parties · Birthdays / Private Parties · Student integration weekends · Seminars</p></div>
+    <a class="btn cut c-night" href="privatiser.html#devis">Get a quote</a>
   </div>
 </section>
 </main>

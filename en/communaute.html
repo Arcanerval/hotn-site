@@ -10,32 +10,41 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=20261222">
-<script src="../js/data.js?v=20261222"></script>
-<script src="../js/data.en.js?v=20261222"></script>
-<script src="../js/site.js?v=20261222"></script>
+<link rel="stylesheet" href="../css/site.css?v=20261226">
+<link rel="stylesheet" href="../css/vitrine.css?v=20261226">
+<script src="../js/data.js?v=20261226"></script>
+<script src="../js/data.en.js?v=20261226"></script>
+<script src="../js/site.js?v=20261226"></script>
+<script src="../js/vitrine.js?v=20261226"></script>
 <link rel="alternate" hreflang="fr" href="../communaute.html">
 </head>
-<body data-page="communaute">
+<body data-page="communaute" class="px">
 <main id="main">
-<header class="page-head" style="--c:var(--magenta)">
+<header class="page-head" data-c="magenta">
   <div class="wrap">
     <p class="label crumbs"><a href="index.html">Home</a> / Community</p>
     <h1>Community</h1>
-    <div class="prose" id="intro"></div>
+    <p class="go"><a class="btn cut" href="#vous">You</a><a class="btn ghost cut" href="#valeurs">Values</a><a class="btn ghost cut" href="#artistes">Artists</a><a class="btn ghost cut" href="#benevoles">Volunteers</a></p>
+  </div>
+</header>
+<script>HOTN.headBlades('communaute');</script>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="px-cols lead-cols" id="intro"></div>
 <script>
 (() => {
   const D = HOTN, $ = s => document.querySelector(s);
   $('#intro').innerHTML = D.pillars.find(p => p.key === 'community').html;
 })();
 </script>
-    <p style="margin-top:30px;display:flex;gap:14px;flex-wrap:wrap"><a class="btn cut" href="#vous">You</a><a class="btn ghost cut" href="#valeurs">Values</a><a class="btn ghost cut" href="#artistes">Artists</a><a class="btn ghost cut" href="#benevoles">Volunteers</a></p>
   </div>
-</header>
+</section>
 
-<section id="vous" class="tight">
+<section id="vous" class="tight" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head reveal"><div><h2>You</h2><p class="lead" style="margin-top:14px">Our pride, our HEROES, it's you!</p></div></div>
+    <div class="sec-head"><div><h2>You</h2><p class="lead" style="margin-top:14px">Our pride, our HEROES, it's you!</p></div></div>
+  </div>
     <div class="carousel" id="carousel"></div>
 <script>
 (() => {
@@ -43,60 +52,58 @@
 })();
 </script>
     <p class="album-more"><a class="btn ghost cut" href="photos.html">See all photos</a></p>
-  </div>
 </section>
 
-<section id="valeurs" class="band">
+<section id="valeurs" class="tight">
   <div class="wrap">
-    <div class="sec-head reveal"><div><h2>Values</h2><p class="lead" style="margin-top:14px">Our ideal vision of the world!</p></div></div>
-    <article class="feature reveal" style="--c:var(--violet)">
-      <div class="ph"><img src="../assets/valeurs/plur.webp" alt="Peace &amp; love sign above the crowd" loading="lazy"></div>
-      <div class="txt"><h2>P.L.U.R</h2>
-        <p>If you are a regular at EDM festivals, you have probably come across the term "PLUR" which symbolises Peace, Love, Unity, and Respect, or other values of the same ilk. We are proud to share these ideals at our events, promoting kindness, tolerance, respect, love...</p>
-        <p>Our mission is to facilitate meetings in a healthy environment. Everyone has their own motivation for being present, but all come together to celebrate.</p>
-        <p>We are delighted to welcome each and every one of you, without any distinction. No matter your religion, your sex, your gender, or the colour of your skin, you will find a warm and inclusive space with us (LGBTQIA+ Friendly).</p>
-      </div>
-    </article>
-    <article class="feature flip reveal" style="--c:var(--magenta)">
-      <div class="ph"><img src="../assets/valeurs/vetements.webp" alt="Crowd in costumes at a party" loading="lazy"></div>
-      <div class="txt"><h2>Clothing</h2>
-        <p>We want to deconstruct the preconceived idea that you need to be well-dressed to go out to a club or a party. At our events, you can book an entire VIP area in your pyjamas or even in a swimsuit if you wish.</p>
-        <p>At each event, we will be pleased to reward those who play along by respecting the dress theme, and we will set up a competition to elect the most original costume.</p>
-        <p>The American rave community has embraced an extravagant and lighthearted style of dress at festivals, and we would like to share this trend here in the hope that our values of respect and kindness will encourage it. Everyone should feel free to dress as they please without fear of judgment or inappropriate behavior, and feel safe and accepted.</p>
-        <p>If you are familiar with the concept of “kandi” bracelets and would like to exchange them with us, we would be delighted!</p>
-      </div>
-    </article>
-    <div class="callout cut reveal" id="safe" style="--edge:var(--yellow);margin-top:64px;align-items:flex-start">
-      <img class="safe-ph" src="../assets/valeurs/safe-place.webp" alt="Drink cover" loading="lazy">
-      <div style="flex:1 1 420px" class="prose">
-        <h3 style="margin-bottom:16px">Safe Place</h3>
-        <p>We are implementing a “safe place” system at our events.</p>
-        <p>If you ever feel unsafe or witness an incident that requires intervention, do not hesitate to approach one of the team members using the Safe Word “Éclair” or simply ask to be directed or accompanied to the organizers for any assistance you may need.</p>
-        <p>We also want to offer drink covers, condoms, sanitary protection, and deodorant for self-service at our future events.</p>
-        <p>We are firmly committed to opposing all forms of gender-based, homophobic, or racist violence, whether verbal or physical, and we will take swift action to exclude anyone who disrupts the positive atmosphere of the event.</p>
-      </div>
-      <div><p class="label">Safe Word</p><div class="word">Éclair</div></div>
-    </div>
+    <div class="sec-head" style="margin:0"><h2>Values</h2><p class="lead">Our ideal vision of the world!</p></div>
   </div>
 </section>
+<section class="duo" style="--c:var(--violet)">
+  <div class="shot"><img src="../assets/valeurs/plur.webp" width="1080" height="1080" alt="Peace &amp; love sign above the crowd" loading="lazy"></div>
+  <div class="txt"><h2>P.L.U.R</h2>
+    <p>If you are a regular at EDM festivals, you have probably come across the term "PLUR" which symbolises Peace, Love, Unity, and Respect, or other values of the same ilk. We are proud to share these ideals at our events, promoting kindness, tolerance, respect, love...</p>
+    <p>Our mission is to facilitate meetings in a healthy environment. Everyone has their own motivation for being present, but all come together to celebrate.</p>
+    <p>We are delighted to welcome each and every one of you, without any distinction. No matter your religion, your sex, your gender, or the colour of your skin, you will find a warm and inclusive space with us (LGBTQIA+ Friendly).</p>
+  </div>
+</section>
+<section class="duo flip" style="--c:var(--magenta)">
+  <div class="shot"><img src="../assets/valeurs/vetements.webp" width="1080" height="1080" alt="Crowd in costumes at a party" loading="lazy"></div>
+  <div class="txt"><h2>Clothing</h2>
+    <p>We want to deconstruct the preconceived idea that you need to be well-dressed to go out to a club or a party. At our events, you can book an entire VIP area in your pyjamas or even in a swimsuit if you wish.</p>
+    <p>At each event, we will be pleased to reward those who play along by respecting the dress theme, and we will set up a competition to elect the most original costume.</p>
+    <p>The American rave community has embraced an extravagant and lighthearted style of dress at festivals, and we would like to share this trend here in the hope that our values of respect and kindness will encourage it. Everyone should feel free to dress as they please without fear of judgment or inappropriate behavior, and feel safe and accepted.</p>
+    <p>If you are familiar with the concept of “kandi” bracelets and would like to exchange them with us, we would be delighted!</p>
+  </div>
+</section>
+<section class="duo" id="safe" style="--c:var(--yellow)">
+  <div class="shot"><img src="../assets/valeurs/safe-place.webp" width="685" height="685" alt="Drink cover" loading="lazy"></div>
+  <div class="txt"><h2>Safe Place</h2>
+    <p>We are implementing a “safe place” system at our events.</p>
+    <p>If you ever feel unsafe or witness an incident that requires intervention, do not hesitate to approach one of the team members using the Safe Word “Éclair” or simply ask to be directed or accompanied to the organizers for any assistance you may need.</p>
+    <p>We also want to offer drink covers, condoms, sanitary protection, and deodorant for self-service at our future events.</p>
+    <p>We are firmly committed to opposing all forms of gender-based, homophobic, or racist violence, whether verbal or physical, and we will take swift action to exclude anyone who disrupts the positive atmosphere of the event.</p>
+  </div>
+</section>
+<div class="word-c"><div class="wrap"><p>Safe Word</p><b>Éclair</b></div></div>
 
 <section id="artistes">
   <div class="wrap">
-    <div class="sec-head stack reveal"><h2>Artists</h2>
+    <div class="sec-head stack"><h2>Artists</h2>
       <p class="lead">Are you an artist who identifies with our values and way of working? Join us to become a true HERO and take part in this unique experience. Share your passion and showcase your talents to the largest audience.</p></div>
-    <div class="formats two reveal">
+    <div class="formats two">
       <article class="format cut" style="--edge:var(--violet)"><h3>Performers</h3><p>Whether you are an acrobat, dancer, clown, actor, makeup artist, juggler, or practice a form of art and want to be part of our adventure. If you are a troupe or an agency and believe your talents would fit well in our events, contact us.</p><a class="btn ghost cut sm" href="https://forms.gle/uvZhgMVQa5pkM1hS6" target="_blank" rel="noopener">Fill in the form</a></article>
       <article class="format cut" style="--edge:var(--blue)"><h3>Other creatives</h3><p>Are you a photographer, videographer, do you want to help us with the sets or costumes, lighting, or by bringing us a fresh and original idea? We are listening.</p><a class="btn ghost cut sm" href="https://forms.gle/pbfnH6fhW8ZQKbmB9" target="_blank" rel="noopener">Fill in the form</a></article>
     </div>
-    <p class="lead reveal" style="margin-top:22px">For all music-related inquiries, please contact us directly by email or using the <a href="contact.html?sujet=DJ">contact form</a>!</p>
+    <p class="lead" style="margin-top:22px">For all music-related inquiries, please contact us directly by email or using the <a href="contact.html?sujet=DJ">contact form</a>!</p>
   </div>
 </section>
 
 <section id="benevoles" class="band">
   <div class="wrap">
-    <div class="sec-head stack reveal"><h2>Volunteers</h2>
+    <div class="sec-head stack"><h2>Volunteers</h2>
       <p class="lead">Do you want to be part of our world, bring that touch of madness, have a sense of celebration, and feel comfortable in this environment?</p></div>
-    <article class="format cut reveal" style="--edge:var(--yellow);max-width:640px"><h3>Volunteers</h3><p>Send us as much information about yourself as possible, what role you would like to play, your available time, and why you would be a good fit among us.</p><a class="btn ghost cut sm" href="https://forms.gle/EfHYBXcEbcBgbtEo6" target="_blank" rel="noopener">Fill in the form</a></article>
+    <article class="format cut" style="--edge:var(--yellow)"><h3>Volunteers</h3><p>Send us as much information about yourself as possible, what role you would like to play, your available time, and why you would be a good fit among us.</p><a class="btn ghost cut sm" href="https://forms.gle/EfHYBXcEbcBgbtEo6" target="_blank" rel="noopener">Fill in the form</a></article>
   </div>
 </section>
 
