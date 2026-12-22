@@ -469,3 +469,20 @@
   .px .dj h3{font-size:min(6vw,24px)}
   .px .dj .info{padding-inline:9px}
 }
+
+/* ---------- Menu sur téléphone : boutons cernés de blanc, coins compris, et liens en blanc ---------- */
+@media (max-width:1100px){
+  .nav .lang,.nav .search-btn,.burger{--ring:var(--ink);--c:8px;--ci:8.8px;--t:2px;position:relative;border:0;height:40px;background:rgba(8,7,14,.6);color:var(--ink);
+    clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
+  .nav .search-btn{width:40px}
+  .burger{padding:0 14px}
+  .nav .lang::before,.nav .search-btn::before,.burger::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ring);
+    clip-path:polygon(evenodd,var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c),var(--c) 0,
+      var(--ci) var(--t),calc(100% - var(--t)) var(--t),calc(100% - var(--t)) calc(100% - var(--ci)),calc(100% - var(--ci)) calc(100% - var(--t)),var(--t) calc(100% - var(--t)),var(--t) var(--ci),var(--ci) var(--t))}
+  .nav.searching .search-btn{--ring:var(--yellow);color:var(--yellow)}
+  .nav .lang .flag{opacity:.9}
+  .nav.open ul a:not(.agency):not(.btn){color:var(--ink)}
+}
+@media (max-width:1100px){.nav .lang,.nav .search-btn,.burger{flex:none}}
+@media (max-width:374px){.nav .wrap{gap:7px}.burger{padding:0 9px}}
+@media (max-width:350px){.nav .brand{font-size:0;gap:0}}

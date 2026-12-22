@@ -750,14 +750,14 @@ a.date-chip:hover{background:var(--c);color:var(--night)}
 }
 /* ===== Boutons de couleurs variées (2026-12-11) ===== */
 .btn.c-blue{--edge:var(--blue);--fill:var(--blue);color:var(--night)}
-.btn.c-violet{--edge:var(--violet);--fill:var(--violet);color:#fff}
-.btn.c-magenta{--edge:var(--magenta);--fill:var(--magenta);color:#fff}
+.btn.c-violet{--edge:var(--violet);--fill:var(--violet);color:var(--night)}
+.btn.c-magenta{--edge:var(--magenta);--fill:var(--magenta);color:var(--night)}
 .btn.c-yellow{--edge:var(--yellow);--fill:var(--yellow);color:var(--night)}
 .btn.ghost[class*="c-"]{--fill:var(--night);color:var(--ink)}
 .btn.ghost.c-yellow:hover{--edge:var(--yellow);--fill:var(--yellow);color:var(--night)}
 .btn.ghost.c-blue:hover{--edge:var(--blue);--fill:var(--blue);color:var(--night)}
-.btn.ghost.c-violet:hover{--edge:var(--violet);--fill:var(--violet);color:#fff}
-.btn.ghost.c-magenta:hover{--edge:var(--magenta);--fill:var(--magenta);color:#fff}
+.btn.ghost.c-violet:hover{--edge:var(--violet);--fill:var(--violet);color:var(--night)}
+.btn.ghost.c-magenta:hover{--edge:var(--magenta);--fill:var(--magenta);color:var(--night)}
 
 /* ===== Page artiste : photos & vidéos, membres d'un groupe (2026-12-18) ===== */
 .media{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
