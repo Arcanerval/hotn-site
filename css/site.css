@@ -857,3 +857,29 @@ button.aftermovie{width:100%;padding:0;border:0;background:none;cursor:pointer;f
 .member .insta{display:inline-flex;align-items:center;gap:8px;margin:14px 18px 0;padding:0;font:700 13px/1 var(--ui);text-decoration:none;color:var(--ink)}
 .member .insta span{padding:0;font-size:13px;color:inherit}
 .member .insta:hover{color:var(--yellow)}
+
+/* ===== Stabilité au chargement (2026-12-22) ===== */
+/* Fiches artistes : photo puis texte l'un sous l'autre sur téléphone (sinon le nom et les boutons sortent de l'écran) */
+@media (max-width:760px){.artist-hero{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* Polices de secours calées sur Montserrat (valeurs mesurées) : le texte ne bouge presque plus quand elle arrive */
+@font-face{font-family:"Montserrat Secours";font-weight:400;src:local("Arial"),local("ArialMT");size-adjust:111.56%;ascent-override:86.77%;descent-override:22.50%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours";font-weight:500;src:local("Arial"),local("ArialMT");size-adjust:113.37%;ascent-override:85.38%;descent-override:22.14%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours";font-weight:600;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:107.32%;ascent-override:90.20%;descent-override:23.39%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours";font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:109.34%;ascent-override:88.53%;descent-override:22.96%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours";font-weight:800;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:111.53%;ascent-override:86.79%;descent-override:22.51%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours";font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT");size-adjust:113.89%;ascent-override:84.99%;descent-override:22.04%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours Android";font-weight:400;src:local("Roboto"),local("Roboto-Regular");size-adjust:112.28%;ascent-override:86.21%;descent-override:22.35%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours Android";font-weight:500;src:local("Roboto"),local("Roboto-Regular");size-adjust:113.14%;ascent-override:85.56%;descent-override:22.18%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours Android";font-weight:600;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:114.33%;ascent-override:84.67%;descent-override:21.95%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours Android";font-weight:700;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:116.48%;ascent-override:83.10%;descent-override:21.55%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours Android";font-weight:800;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:118.81%;ascent-override:81.47%;descent-override:21.13%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat Secours Android";font-weight:900;src:local("Roboto Bold"),local("Roboto-Bold");size-adjust:121.32%;ascent-override:79.79%;descent-override:20.69%;line-gap-override:0%;unicode-range:U+0020-024F,U+2000-206F,U+20AC,U+2122}
+:root{--display:"Montserrat","Montserrat Secours","Montserrat Secours Android",system-ui,sans-serif;--body:var(--display);--ui:var(--display)}
+/* La place de la barre de défilement reste réservée quand une photo ou une vidéo s'ouvre */
+html.locked body{overflow:hidden;padding-right:var(--sb)}
+html.locked .nav{right:var(--sb)}
+/* Tirage au sort : le bouton reste collé à droite, le résultat s'écrit vers la gauche */
+@media (min-width:1001px){.sec-head>div:has(>#draw){text-align:right}.draw-out{margin-left:auto}}
+/* Logo d'édition et aftermovie : taille connue avant le chargement (mêmes limites qu'avant) */
+.ed-logo[width]{width:min(var(--w),300px,70%,calc(170px * var(--r)));height:auto}
+.vbox video.sized{width:min(var(--w),1100px,calc(100vw - 32px),calc((100svh - 140px) * var(--r)));aspect-ratio:var(--r);height:auto}

@@ -10,7 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=20261222">
+<script src="../js/data.js?v=20261222"></script>
+<script src="../js/data.en.js?v=20261222"></script>
+<script src="../js/site.js?v=20261222"></script>
 <link rel="alternate" hreflang="fr" href="../privatiser.html">
 </head>
 <body data-page="privatiser">
@@ -33,6 +36,14 @@
       <p>Give us the date, the venue and the number of guests: we'll get back to you with a quote.</p>
     </div>
     <ul class="privlist reveal" id="privates"></ul>
+<script>
+(() => {
+  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
+  const types = D.formats.find(f => f.name === 'PRIVATES').items, cols = [C.magenta, C.violet, C.blue, C.yellow];
+  $('#privates').innerHTML = types.map((t, i) =>
+    `<li style="--c:${cols[i]}"><span class="n">${esc(t)}</span><a class="btn ghost cut sm" href="#devis" data-type="${esc(t)}">Request a quote</a></li>`).join('');
+})();
+</script>
   </div>
 </section>
 
@@ -68,16 +79,12 @@
 </section>
 </main>
 
-<script src="../js/data.js"></script>
-<script src="../js/data.en.js"></script>
-<script src="../js/site.js"></script>
+<script>HOTN.mount();</script>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
   const types = D.formats.find(f => f.name === 'PRIVATES').items, cols = [C.magenta, C.violet, C.blue, C.yellow];
   $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
-  $('#privates').innerHTML = types.map((t, i) =>
-    `<li style="--c:${cols[i]}"><span class="n">${esc(t)}</span><a class="btn ghost cut sm" href="#devis" data-type="${esc(t)}">Request a quote</a></li>`).join('');
   $('#d-type').innerHTML = '<option value="">Choose</option>' + types.map(t => `<option>${esc(t)}</option>`).join('') + '<option>Other</option>';
   $('#d-theme').innerHTML = '<option value="">To be decided</option><optgroup label="Themes">' +
     D.themes.map(t => `<option>Heroes of the ${esc(t.name)}</option>`).join('') + '</optgroup><optgroup label="Special Editions">' +

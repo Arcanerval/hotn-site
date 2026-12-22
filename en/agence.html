@@ -10,7 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=20261222">
+<script src="../js/data.js?v=20261222"></script>
+<script src="../js/data.en.js?v=20261222"></script>
+<script src="../js/site.js?v=20261222"></script>
 <link rel="alternate" hreflang="fr" href="../agence.html">
 </head>
 <body data-page="agence">
@@ -37,6 +40,17 @@
   <div class="wrap">
     <div class="sec-head stack reveal"><h2>Our artists</h2><p class="lead">6 DJs at launch, and the roster is growing.</p></div>
     <div class="djs reveal" id="djs"></div>
+<script>
+(() => {
+  const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
+  const card = D.card = (r, tag) => `<article class="dj cut" style="--c:${C[r.color]}">
+      <a class="pic" href="${r.slug ? 'artiste.html?a=' + r.slug : '#booking'}"${r.slug ? '' : ` data-book="${esc(r.name)}"`}><img src="${r.photo}" alt="${esc(r.name)}" loading="lazy" style="object-position:${r.pos || '50% 20%'}"></a>
+      <div class="info">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${esc(r.name)}</h3><span class="role">${esc(r.role)}</span>
+        <a class="btn cut sm" href="#booking" data-book="${esc(r.name)}">Book</a></div>
+    </article>`;
+  $('#djs').innerHTML = D.residents.map(r => card(r)).join('');
+})();
+</script>
   </div>
 </section>
 
@@ -45,6 +59,12 @@
     <div class="sec-head stack reveal"><h2>Beyond DJs</h2><p class="lead">Our goal: promoters find DJs, photographers, performers, videographers and stands with us, available in 2 clicks.</p></div>
     <div class="beyond reveal">
       <div id="talents"></div>
+<script>
+(() => {
+  const D = HOTN, $ = s => document.querySelector(s);
+  $('#talents').innerHTML = D.talents.map(t => D.card(t, t.status)).join('');
+})();
+</script>
       <div class="soon">
         <article class="svc cut" style="--c:var(--violet)"><span class="num">01</span><span class="tag soon-tag">Soon</span><h3>Performers</h3><p>Performers and stage acts to take your parties to another level.</p></article>
         <article class="svc cut" style="--c:var(--blue)"><span class="num">02</span><span class="tag soon-tag">Soon</span><h3>Videographers</h3><p>Filming, aftermovies and video content for your events.</p></article>
@@ -153,20 +173,11 @@
 </section>
 </main>
 
-<script src="../js/data.js"></script>
-<script src="../js/data.en.js"></script>
-<script src="../js/site.js"></script>
+<script>HOTN.mount();</script>
 <script>
 (() => {
   const D = HOTN, C = D.colors, $ = s => document.querySelector(s), esc = D.esc;
   $('#mail').textContent = D.contact; $('#mail').href = 'mailto:' + D.contact;
-  const card = (r, tag) => `<article class="dj cut" style="--c:${C[r.color]}">
-      <a class="pic" href="${r.slug ? 'artiste.html?a=' + r.slug : '#booking'}"${r.slug ? '' : ` data-book="${esc(r.name)}"`}><img src="${r.photo}" alt="${esc(r.name)}" loading="lazy" style="object-position:${r.pos || '50% 20%'}"></a>
-      <div class="info">${tag ? `<span class="tag">${esc(tag)}</span>` : ''}<h3>${esc(r.name)}</h3><span class="role">${esc(r.role)}</span>
-        <a class="btn cut sm" href="#booking" data-book="${esc(r.name)}">Book</a></div>
-    </article>`;
-  $('#djs').innerHTML = D.residents.map(r => card(r)).join('');
-  $('#talents').innerHTML = D.talents.map(t => card(t, t.status)).join('');
   const sel = $('#b-artist');
   sel.innerHTML = '<option value="">Choose</option><optgroup label="DJ">' + D.residents.map(r => `<option>${esc(r.name)}</option>`).join('') +
     '</optgroup><optgroup label="Other talents">' + D.talents.map(t => `<option>${esc(t.name)}</option>`).join('') +

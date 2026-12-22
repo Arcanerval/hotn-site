@@ -10,7 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/site.css?v=20261222">
+<script src="../js/data.js?v=20261222"></script>
+<script src="../js/data.en.js?v=20261222"></script>
+<script src="../js/site.js?v=20261222"></script>
 <link rel="alternate" hreflang="fr" href="../photos.html">
 </head>
 <body data-page="communaute">
@@ -26,14 +29,12 @@
 <section class="tight">
   <div class="wrap">
     <div class="album" id="album"></div>
+    <script>HOTN.mountAlbum(document.getElementById('album'));</script>
     <p class="album-more"><a class="btn ghost cut" href="communaute.html">Back to the community</a></p>
   </div>
 </section>
 </main>
 
-<script src="../js/data.js"></script>
-<script src="../js/data.en.js"></script>
-<script src="../js/site.js"></script>
-<script>HOTN.mountAlbum(document.getElementById('album'));</script>
+<script>HOTN.mount();</script>
 </body>
 </html>

@@ -26,7 +26,6 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
     ['communaute.html', t('Communauté', 'Community'), 'communaute'],
     ['contact.html', 'Contact', 'contact']
   ];
-  const page = document.body.dataset.page || '';
 
   // Prochaine soirée à venir (ou en cours)
   D.next = () => D.upcoming.filter(e => Date.parse(e.end) > Date.now()).sort((a, b) => Date.parse(a.start) - Date.parse(b.start))[0];
@@ -67,6 +66,22 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
     const today = new Date().toISOString().slice(0, 10);
     return out.filter(x => x.date < today).sort((a, b) => b.date.localeCompare(a.date));
   };
+
+  // Dimensions d'une image ou d'une vidéo (HOTN.sizes, rempli par i18n/build_en.py) : la place est réservée avant le chargement
+  D.size = src => (D.sizes || {})[String(src).replace(/^\.\.\//, '')];
+  D.dim = src => { const z = D.size(src); return z ? ` width="${z[0]}" height="${z[1]}"` : ''; };
+
+  // Bloque le défilement derrière une photo ou une vidéo, en gardant la place de la barre de défilement
+  D.lock = on => {
+    const h = document.documentElement;
+    if (on) h.style.setProperty('--sb', innerWidth - h.clientWidth + 'px');
+    h.classList.toggle('locked', on);
+  };
+
+  // Construit le menu, le pied de page et les outils. Ce fichier est chargé dans <head> pour que le contenu soit là
+  // dès le premier affichage ; chaque page appelle HOTN.mount() juste après </main>.
+  D.mount = () => {
+  const page = document.body.dataset.page || '';
 
   // NAV
   const nav = document.createElement('nav');
@@ -242,6 +257,7 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && (x.target.classList.add('in'), io.unobserve(x.target))), { threshold: .12 });
   D.observe = () => $$('.reveal:not(.in)').forEach(el => io.observe(el));
   document.addEventListener('DOMContentLoaded', D.observe);
+  };
 })();
 
 // Album photo : carrousel (Communauté), grille complète (photos.html) et visionneuse partagée
@@ -251,7 +267,7 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   const alt = i => t('Photo de soirée Heroes of the Night ', 'Heroes of the Night party photo ') + (i + 1);
   let lb, img, cur = 0;
   const show = i => { cur = (i + D.album.length) % D.album.length; img.src = src(D.album[cur]); img.alt = alt(cur); };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ''; };
+  const close = () => { lb.hidden = true; D.lock(false); };
   const open = i => {
     if (!lb) {
       lb = document.createElement('div');
@@ -268,9 +284,9 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
       lb.addEventListener('click', ev => { if (ev.target === lb) close(); });
       addEventListener('keydown', ev => { if (lb.hidden) return; if (ev.key === 'Escape') close(); if (ev.key === 'ArrowLeft') show(cur - 1); if (ev.key === 'ArrowRight') show(cur + 1); });
     }
-    show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus();
+    show(i); lb.hidden = false; D.lock(true); lb.querySelector('.lb-close').focus();
   };
-  const shots = (list, cls) => list.map((f, i) => `<button type="button" class="${cls}" data-i="${i}"><img src="${src(f)}" alt="${alt(i)}" loading="lazy"></button>`).join('');
+  const shots = (list, cls) => list.map((f, i) => `<button type="button" class="${cls}" data-i="${i}"><img src="${src(f)}" alt="${alt(i)}" loading="lazy"${cls === 'shot' ? D.dim('assets/album/' + f) : ''}></button>`).join('');
   const bind = root => root.addEventListener('click', ev => { const b = ev.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
 
   // Carrousel horizontal : les premières photos, flèches + glisser au doigt / à la molette
@@ -325,7 +341,7 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
   };
   // Lecteur plein écran
   let box, vid, frame, link, title, back;
-  const close = () => { if (!box || box.hidden) return; vid.pause(); vid.removeAttribute('src'); vid.load(); frame.removeAttribute('src'); box.hidden = true; document.body.style.overflow = ''; back && back.focus(); };
+  const close = () => { if (!box || box.hidden) return; vid.pause(); vid.removeAttribute('src'); vid.load(); frame.removeAttribute('src'); box.hidden = true; D.lock(false); back && back.focus(); };
   const open = btn => {
     if (!box) {
       box = document.createElement('div');
@@ -347,8 +363,13 @@ HOTN.icon = name => '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
     const yt = btn.dataset.yt;
     vid.hidden = !!yt; frame.hidden = !yt;
     if (yt) frame.src = `https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-    else vid.src = btn.dataset.video;
-    box.hidden = false; document.body.style.overflow = 'hidden';
+    else {
+      const z = D.size(btn.dataset.video);
+      vid.classList.toggle('sized', !!z);
+      if (z) { vid.style.setProperty('--w', z[0] + 'px'); vid.style.setProperty('--r', z[0] / z[1]); }
+      vid.src = btn.dataset.video;
+    }
+    box.hidden = false; D.lock(true);
     if (!yt) vid.play().catch(() => {});
     box.querySelector('.lb-close').focus();
   };
